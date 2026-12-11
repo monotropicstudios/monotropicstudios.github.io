@@ -28,7 +28,7 @@
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/geist-latin-300.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/audiobook.css?v=1" />
+    <link rel="stylesheet" href="/audiobook.css?v=4" />
     <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -92,7 +92,7 @@
      "inLanguage": "en",
      "url": "https://monotropicstudios.com/friends-get-away/",
      "duration": "PT3H42M",
-     "contentUrl": "https://monotropicstudios.com/r/d9ce747565624db3/friends-get-away/audio/friends-get-away-audiobook-part1.m4b?v=5",
+     "contentUrl": "https://monotropicstudios.com/friends-get-away/audio/friends-get-away-audiobook.m4a",
      "encodingFormat": "audio/mp4"
     }
    ]
@@ -137,7 +137,7 @@
 }
     </script>
   </head>
-  <body>
+  <body class="book">
     <main>
       <a class="home" href="/">MONOTROPIC</a>
       <img class="cover" src="/friends-get-away/cover.jpg?v=2" width="720" height="900" alt="Friends, Get Away, book cover" />
@@ -167,19 +167,49 @@
       </section>
 
       <div class="links">
-        <a href="/r/d9ce747565624db3/friends-get-away/audio/friends-get-away-audiobook-part1.m4b?v=5" download>Download audiobook, part 1 (Ch. 1–6)<small>76 MB</small></a>
-        <a href="/r/d9ce747565624db3/friends-get-away/audio/friends-get-away-audiobook-part2.m4b?v=5" download>Download audiobook, part 2 (Ch. 7–14)<small>96 MB</small></a>
+        <a href="/friends-get-away/audio/friends-get-away-audiobook.m4a?v=8" download>Download audiobook<small>98 MB</small></a>
         <a href="/r/d9ce747565624db3/friends-get-away/friends-get-away.pdf?v=2" target="_blank" rel="noopener">Read the book<small>PDF</small></a>
       </div>
 
-      <div class="note">
-        <p><b>Listen offline on iPhone.</b> Tap Download audiobook, part 1, then part 2, and wait for both to finish. Open the Files app, go to Downloads, and tap part 1. It plays there with no signal.</p>
-        <p><b>On a computer.</b> Click both Download audiobook parts. On a Mac, open them in Apple Books. On Windows, use VLC.</p>
-        <p>This page also remembers where you stopped, so you can close it and come back.</p>
-      </div>
+      <section class="offer">
+        <button type="button" class="license" id="open" aria-expanded="false" aria-controls="panel">Available for licensing: publishing, film/TV, audio, translation</button>
+      </section>
 
       <p class="credit">3 hr 42 min.</p>
+
+      <div class="panel" id="panel" aria-hidden="true" inert>
+        <div class="panel-clip">
+          <div class="panel-inner">
+            <nav class="works" aria-label="Studio">
+              <ul class="work-list">
+                <li><a href="/inventions/">Inventions</a></li>
+                <li><a href="/books/">Books</a></li>
+                <li><a href="/software/">Software</a></li>
+              </ul>
+            </nav>
+            <form id="form" method="post" action="https://formsubmit.co/7588f879162bfd41a033043c56061629" novalidate>
+              <input type="hidden" name="_subject" value="Friends, Get Away inquiry" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="box" />
+              <input type="hidden" name="book" value="Friends, Get Away" />
+              <p class="honey" aria-hidden="true"><label for="company">Company</label><input id="company" type="text" name="_honey" tabindex="-1" autocomplete="off" /></p>
+              <div class="field" id="zone">
+                <label for="details">INQUIRY?</label>
+                <textarea id="details" name="details" rows="6" autocomplete="off" maxlength="2000" required></textarea>
+              </div>
+              <button type="submit" class="submit" id="submit">SUBMIT</button>
+            </form>
+            <p id="status" class="status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="close" id="close" hidden aria-label="Close">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" />
+        </svg>
+      </button>
     </main>
+    <script src="/site.js?v=16"></script>
     <script id="book-data" type="application/json">{"id": "friends-get-away", "title": "Friends, Get Away", "author": "Monotropic Studios", "cover": "/friends-get-away/cover.jpg?v=2", "chapters": [{"title": "Opening credits", "src": "/r/d9ce747565624db3/friends-get-away/audio/00.mp3?v=5", "duration": 8}, {"title": "1. The Good Vibes Theory", "src": "/r/d9ce747565624db3/friends-get-away/audio/01.mp3?v=5", "duration": 1055}, {"title": "2. House Rules", "src": "/r/d9ce747565624db3/friends-get-away/audio/02.mp3?v=5", "duration": 985}, {"title": "3. Rock Salt", "src": "/r/d9ce747565624db3/friends-get-away/audio/03.mp3?v=5", "duration": 957}, {"title": "4. Bonfire Philosophy", "src": "/r/d9ce747565624db3/friends-get-away/audio/04.mp3?v=5", "duration": 934}, {"title": "5. The Announcement", "src": "/r/d9ce747565624db3/friends-get-away/audio/05.mp3?v=5", "duration": 881}, {"title": "6. Processing", "src": "/r/d9ce747565624db3/friends-get-away/audio/06.mp3?v=5", "duration": 1018}, {"title": "7. Dessert", "src": "/r/d9ce747565624db3/friends-get-away/audio/07.mp3?v=5", "duration": 2140}, {"title": "8. The Come Down", "src": "/r/d9ce747565624db3/friends-get-away/audio/08.mp3?v=5", "duration": 496}, {"title": "9. The Rest of the House", "src": "/r/d9ce747565624db3/friends-get-away/audio/09.mp3?v=5", "duration": 588}, {"title": "10. The Ring Hunt", "src": "/r/d9ce747565624db3/friends-get-away/audio/10.mp3?v=5", "duration": 1478}, {"title": "11. Last Morning", "src": "/r/d9ce747565624db3/friends-get-away/audio/11.mp3?v=5", "duration": 700}, {"title": "12. Reappearances", "src": "/r/d9ce747565624db3/friends-get-away/audio/12.mp3?v=5", "duration": 576}, {"title": "13. One Normal, One Dumb", "src": "/r/d9ce747565624db3/friends-get-away/audio/13.mp3?v=5", "duration": 618}, {"title": "14. Airport Security", "src": "/r/d9ce747565624db3/friends-get-away/audio/14.mp3?v=5", "duration": 848}, {"title": "Closing credits", "src": "/r/d9ce747565624db3/friends-get-away/audio/15.mp3?v=5", "duration": 12}]}</script>
     <script src="/audiobook.js?v=1" defer></script>
   </body>

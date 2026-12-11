@@ -167,13 +167,23 @@ body.book .offer {
   margin-top: 2.25rem;
 }
 body.book .license {
+  display: block;
+  width: 100%;
   margin: 0;
   padding: 1rem 1.05rem;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  text-align: center;
+  background: transparent;
   color: #e7e5e0;
+  font: inherit;
   font-size: 0.95rem;
   line-height: 1.55;
+  text-align: center;
+  cursor: pointer;
+}
+body.book .license:hover,
+body.book .license:focus-visible {
+  color: #fff;
+  border-color: #e7e5e0;
 }
 body.book .inquire {
   display: block;
