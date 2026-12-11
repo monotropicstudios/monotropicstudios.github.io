@@ -578,7 +578,7 @@
 <li>Tag provisioning: ATECC608B on each carrier generates its DTK; tag cert issued by the MCA with the device serial and class.</li>
 </ul>
 <h2>4. Licensing of software</h2>
-<p>Open-source components listed above are permissive licenses (Apache-2.0, BSD-3). The Monotropic components (ledger, authorization engine, attestation service, gate driver, tamper monitor, verifier, witness) are licensed under the patent and software license in <code>04_Licensing/02_Draft_Term_Sheet.md</code>. ASSUMPTION: Monotropic retains copyright in the reference firmware once written; licensee gets a source license.</p></article>
+<p>Open-source components listed above are permissive licenses (Apache-2.0, BSD-3). The Monotropic components (ledger, authorization engine, attestation service, gate driver, tamper monitor, verifier, witness) remain with Monotropic. Monotropic retains copyright in the reference firmware once written. Commercial terms are discussed directly with qualified licensees.</p></article>
 <article id="04_Security_and_Threat_Model"><h1>Security and Threat Model</h1>
 <h2>1. Assets</h2>
 <div class="table-wrap"><table>
@@ -921,20 +921,20 @@
 <td>1,000</td>
 <td>Months 12 to 24</td>
 <td>EMS partner with box build; licensee OEM begins own builds</td>
-<td>First royalty-bearing licensee shipping</td>
+<td>First licensee shipping</td>
 </tr>
 <tr>
 <td>P4 Volume</td>
 <td>10,000</td>
 <td>Months 24 to 48</td>
 <td>Licensee OEM lines (PDU / rack makers) plus EMS second source</td>
-<td>Royalty reporting automated from the licensee ledger</td>
+<td>Conformance reporting from the licensee ledger</td>
 </tr>
 </tbody>
 </table></div>
-<p>At P3 and beyond the licensing model means most units are built by licensees on their own lines. Monotropic keeps the reference design, test spec, key-injection CA policy, and conformance program.</p>
+<p>At P3 and beyond most units are built by licensees on their own lines. Monotropic keeps the reference design, test spec, key-injection CA policy, and conformance program.</p>
 <h2>3. Contract manufacturer and assembly options</h2>
-<p>These are named as candidates with public capabilities. None has been contacted. Quotes are needed.</p>
+<p>These are named as candidates with public capabilities. None has been contacted.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -946,8 +946,8 @@
 <tbody>
 <tr>
 <td>Quick-turn prototype PCBA (P0 to P1)</td>
-<td>Screaming Circuits (Milwaukie, OR), MacroFab (Houston, TX), PCBWay / JLCPCB (overseas, low cost)</td>
-<td>Low minimums, online quoting</td>
+<td>Screaming Circuits (Milwaukie, OR), MacroFab (Houston, TX), PCBWay / JLCPCB (overseas)</td>
+<td>Small prototype runs</td>
 </tr>
 <tr>
 <td>Low to mid volume EMS with box build (P2 to P3)</td>
@@ -962,7 +962,7 @@
 <tr>
 <td>Volume (P4)</td>
 <td>Licensee in-house lines (PDU, rack, server OEMs) or tier-one EMS (Jabil, Flex, Celestica)</td>
-<td>Royalty model means licensee builds</td>
+<td>Licensees build on their own lines</td>
 </tr>
 </tbody>
 </table></div>
@@ -999,17 +999,17 @@
 <tr>
 <td>ADE9000</td>
 <td>In stock 559, 44 week lead</td>
-<td>Buy P0 to P2 needs up front; ADE9078 as pin-compatible lower-cost option</td>
+<td>Buy P0 to P2 needs up front; ADE9078 as pin-compatible alternate</td>
 </tr>
 <tr>
 <td>CR8350-1000 CT</td>
-<td>Non-stock, 20 week lead, qty-1 price only</td>
-<td>Quote CR Magnetics direct; second source split-core CTs (Magnelab SCT-0750-100) for retrofit SKUs</td>
+<td>Non-stock, 20 week lead</td>
+<td>Contact CR Magnetics; second source split-core CTs (Magnelab SCT-0750-100) for retrofit SKUs</td>
 </tr>
 <tr>
 <td>LC1D95BD contactor</td>
-<td>Newark list $715.39, 1 in stock</td>
-<td>Biggest cost line. Quote Schneider distribution direct, ABB AF96, Siemens 3RT; allow OEM licensees to use their own switching device</td>
+<td>1 in stock at Newark</td>
+<td>Ask Schneider, ABB AF96, and Siemens 3RT. OEM licensees can use their own switching device</td>
 </tr>
 <tr>
 <td>SE052F</td>
@@ -1019,7 +1019,7 @@
 <tr>
 <td>Tariffs</td>
 <td>Digi-Key pages note tariffs may apply on US shipments</td>
-<td>Price quotes landed, not ex-works</td>
+<td>Confirm tariff treatment before a US order</td>
 </tr>
 </tbody>
 </table></div>
@@ -1058,12 +1058,12 @@
 </tr>
 <tr>
 <td>Warranty</td>
-<td>PROPOSED 2 years hardware; reserve 2% of price (cited OEM average 1.05%)</td>
+<td>2 years hardware</td>
 </tr>
 </tbody>
 </table></div>
 <h2>6. Pod (T3) build notes</h2>
-<p>The pod is built by a licensed fabricator or integrator against Monotropic drawings: frame and shell, shielding, insulation, cooling, electrical (panelboard, ATS, UPS), fire detection, and the T1 control plane. Pod listing path is UL 2755 (modular data center) so the AHJ can accept it under NEC Article 646. Pod pricing in this data room is incomplete because shell, cooling, ATS, electrical, fire, and OOB lines are RFQ (see <code>02_BOM</code>).</p></article>
+<p>The pod is built by a licensed fabricator or integrator against Monotropic drawings: frame and shell, shielding, insulation, cooling, electrical (panelboard, ATS, UPS), fire detection, and the T1 control plane. Pod listing path is UL 2755 (modular data center) so the AHJ can accept it under NEC Article 646.</p></article>
       <p class="contact">Monotropic Studios. Contact <a href="mailto:info@monotropicstudios.com">info@monotropicstudios.com</a>. Not an offer. Not legal advice.</p>
     </main>
   </div>
