@@ -33,7 +33,7 @@
 <p>Commercial terms are discussed directly with qualified licensees.</p></article>
 <article id="02_License_Terms"><h1>License terms</h1>
 <p>Commercial terms are discussed directly with qualified licensees.</p></article>
-<article id="03_IP_Status_and_Claim_Coverage"><h1>IP Status and Claim Coverage</h1>
+<article id="03_IP_Status_and_Claim_Coverage"><h1>IP Status</h1>
 <p>Not legal advice.</p>
 <h2>1. Status</h2>
 <div class="table-wrap"><table>
@@ -41,124 +41,27 @@
 <tr>
 <th>Item</th>
 <th>Fact</th>
-<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Application</td>
-<td>PCT/US26/39996, "Modular Compute Pod with Verifiable Runtime Metering"</td>
-<td>PCT filing receipt</td>
+<td>Status</td>
+<td>Patent pending. Filed August 2026. Nothing is granted.</td>
 </tr>
 <tr>
-<td>Filed</td>
-<td>5 August 2026, USPTO as Receiving Office</td>
-<td>Same</td>
+<td>Applicant</td>
+<td>Monotropic Studios LLC</td>
 </tr>
 <tr>
-<td>Applicant / inventor</td>
-<td>Monotropic Studios LLC / Timothy Daniel Eisel</td>
-<td>Same</td>
-</tr>
-<tr>
-<td>Priority</td>
-<td>US provisionals 63/857,478 (5 Aug 2025) and 63/906,799 (28 Oct 2025)</td>
-<td>Same</td>
-</tr>
-<tr>
-<td>Docket</td>
-<td>MTROP.P2001WO/00677051</td>
-<td>Same</td>
-</tr>
-<tr>
-<td>Claims</td>
-<td>29 claims; independents are 1 (pod) and 25 (method)</td>
-<td>Application text</td>
-</tr>
-<tr>
-<td>Published</td>
-<td>No. Expected about 5 February 2027 (18 months from earliest priority)</td>
-<td>Calculated</td>
-</tr>
-<tr>
-<td>National phase deadline</td>
-<td>About 5 February 2028 (30 months)</td>
-<td>Calculated</td>
-</tr>
-<tr>
-<td>Granted claims</td>
-<td>None</td>
-<td></td>
-</tr>
-<tr>
-<td>Note</td>
-<td>"US26039996" is shorthand for the PCT number, not a US patent number</td>
-<td></td>
+<td>Inventor</td>
+<td>Timothy Eisel, sole inventor</td>
 </tr>
 </tbody>
 </table></div>
-<h2>2. Claim coverage in plain words</h2>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Claim group</th>
-<th>Plain words</th>
-<th>Who it reaches</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Claim 1 (independent)</td>
-<td>A compute pod with a bay that holds a computing device, a power assembly that switches and measures power to it, and a controller that reads the device's identifier, decides whether it is authorized, and only then turns power on</td>
-<td>Anyone selling a rack, PDU, or pod that gates power by device identity</td>
-</tr>
-<tr>
-<td>Claim 25 (independent)</td>
-<td>The same steps as a method</td>
-<td>Operators running that process</td>
-</tr>
-<tr>
-<td>Claims 5, 8, 9, 13, 26, 28</td>
-<td>The controller does this without depending on data from the hosted device (payload independent)</td>
-<td>The core differentiator; prevents "the server reports its own usage"</td>
-</tr>
-<tr>
-<td>Claims 7 to 12, 29</td>
-<td>It keeps an operating record of authorization and power</td>
-<td>The audit trail product</td>
-</tr>
-<tr>
-<td>Claims 10, 11, 21</td>
-<td>Authorization for a duration, with stop when time runs out</td>
-<td>Leasing, metered hours, collateral</td>
-</tr>
-<tr>
-<td>Claim 20</td>
-<td>Identifier from RFID, EEPROM, a token, or a cryptographic credential</td>
-<td>Covers common identity methods</td>
-</tr>
-<tr>
-<td>Claim 23</td>
-<td>Exchangeable devices in the bay</td>
-<td>Swap-in hardware fleets</td>
-</tr>
-</tbody>
-</table></div>
-<h2>3. What the claims do not cover (be candid in diligence)</h2>
-<ol>
-<li>A signed or third-party-verifiable record is not in any claim. "Verifiable" is in the title only. Spec paragraphs [0039] and [0077] describe a cryptographically verifiable summary sent to an external system, so a continuation or amendment can add it before national phase.</li>
-<li>Pure software agent metering with no bay and no power control is outside claim 1.</li>
-<li>Spec [0021] says power data alone does not prove which algorithm ran. MonoQube proves which device was powered, when, how much, and under what authorization. It does not prove what code ran.</li>
-<li>Scope can change in the international search report, written opinion, and national phase examination.</li>
-</ol>
-<h2>4. Recommended IP actions</h2>
-<ol>
-<li>Confirm the assignment from inventor to Monotropic Studios LLC is recorded.</li>
-<li>File a continuation-style claim set at national phase covering the signed hash-chained record, external witness, and the two-element gate (spec support at [0039], [0077]).</li>
-<li>Decide national-phase countries by February 2028 (US, EP, JP, KR, CN, TW, IN suggested by where racks and PDUs are made).</li>
-<li>Register "MonoQube" and "MonoQube Verified" as trademarks for the conformance program.</li>
-<li>Keep the protocol spec copyrighted and the conformance suite as licensed know-how.</li>
-</ol></article>
+<h2>2. What MonoQube does</h2>
+<p>MonoQube is the first electrical control plane for compute. It sits on the electrical feed ahead of the servers, identifies the hardware, powers only authorized devices, meters and signs every watt each one draws, and never reads the work.</p>
+<h2>3. What MonoQube proves</h2>
+<p>MonoQube proves which device was powered, when, how much, and under what authorization. It does not prove what code ran.</p></article>
       <p class="contact">Monotropic Studios. Contact <a href="mailto:info@monotropicstudios.com">info@monotropicstudios.com</a>. Not an offer. Not legal advice.</p>
     </main>
   </div>

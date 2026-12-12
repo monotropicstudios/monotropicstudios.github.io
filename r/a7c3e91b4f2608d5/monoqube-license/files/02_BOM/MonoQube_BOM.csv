@@ -3,7 +3,7 @@ A1,MQ-MAC controller,"MCU, Cortex-M33 + TrustZone, 2 MB flash, crypto accel (run
 A2,MQ-MAC controller,"Secure element, FIPS 140-3 L3 (CMVP #5139), pod signing key",NXP,SE052F2HN2/Z019HJ,Digi-Key US,568-SE052F2HN2/Z019HJCT-ND,1,,https://www.digikey.com/en/products/detail/nxp-usa-inc/SE052F2HN2-Z019HJ/24374710,2026-11-22
 A3,MQ-MAC controller,"Polyphase energy metering AFE, class 0.2 capable (ADI spec), 7 ch",Analog Devices,ADE9000ACPZ,Digi-Key US,505-ADE9000ACPZ-ND,1,,https://www.digikey.com/en/products/detail/analog-devices-inc/ADE9000ACPZ/6708866,2026-11-22
 A4,MQ-MAC controller,Reinforced digital isolator with isolated power (mains side AFE to MCU),Texas Instruments,ISOW7841DWER,Digi-Key US,296-45475-1-ND,1,"0 in stock, due 09-Feb-2027",https://www.digikey.com/en/products/detail/texas-instruments/ISOW7841DWER/6820004,2026-11-22
-A5,Bay identity tag,"Crypto credential on each payload carrier (device identifier, claim 20)",Microchip,ATECC608B-MAHDA-T,Digi-Key US,150-ATECC608B-MAHDA-TCT-ND,1,,https://www.digikey.com/en/products/detail/microchip-technology/ATECC608B-MAHDA-T/13415239,2026-11-22
+A5,Bay identity tag,"Crypto credential on each payload carrier (device identifier)",Microchip,ATECC608B-MAHDA-T,Digi-Key US,150-ATECC608B-MAHDA-TCT-ND,1,,https://www.digikey.com/en/products/detail/microchip-technology/ATECC608B-MAHDA-T/13415239,2026-11-22
 A6,MQ-MAC controller,"RTC, 1 ppm, battery switchover (record timebase)",Micro Crystal,RV-3028-C7 32.768KHZ 1PPM-TA-QC,Digi-Key US,2195-RV-3028-C732.768KHZ1PPM-TA-QCCT-ND,1,"0 in stock, due 07-May-2027",https://www.digikey.com/en/products/detail/micro-crystal-ag/RV-3028-C7-32-768KHZ-1PPM-TA-QC/10431070,2026-11-22
 A7,MQ-MAC controller,"F-RAM 1 Mbit (monotonic counter, ledger head, last checkpoint)",Infineon,FM25V10-G,Digi-Key US,448-FM25V10-G-ND,1,,https://www.digikey.com/en/products/detail/infineon-technologies/FM25V10-G/3788992,2026-11-22
 A8,MQ-MAC controller,NOR flash 128 Mbit (append-only ledger store),Winbond,W25Q128JVSIQ,Digi-Key US,W25Q128JVSIQ-ND,1,,https://www.digikey.com/en/products/detail/winbond-electronics/W25Q128JVSIQ/5803943,2026-11-22
@@ -22,11 +22,11 @@ A20,MQ-MAC controller,"Reed sensor, door / panel open (enclosure-access conditio
 A21,MQ-MAC controller,"PCB, 6-layer, approx 150 x 85 mm, with isolation slot",(fab TBD),MQ-MAC-PCB-r0,RFQ,,1,,,2026-11-22
 A22,MQ-MAC controller,"Passives, HV divider resistors, TVS/MOV, fuses, terminal blocks, headers",various,MQ-MAC-MISC,RFQ,,1,,,2026-11-22
 A23,MQ-MAC controller,"SMT assembly, programming, key injection, functional test",(EMS TBD),MQ-MAC-ASSY,RFQ,,1,,,2026-11-22
-B1,Power gate (per 30 kW feeder),"Contactor 3P 95 A AC-3, 24 VDC coil (the claimed power-switching device)",Schneider Electric,LC1D95BD,Newark,64M2689,1,,https://www.newark.com/schneider-electric/lc1d95bd/contactor-3pst-no-24vdc-dinrail/dp/64M2689,2026-11-22
+B1,Power gate (per 30 kW feeder),"Contactor 3P 95 A AC-3, 24 VDC coil (the power-switching device)",Schneider Electric,LC1D95BD,Newark,64M2689,1,,https://www.newark.com/schneider-electric/lc1d95bd/contactor-3pst-no-24vdc-dinrail/dp/64M2689,2026-11-22
 C1,Reference pod MQ-POD-10 (10 kW IT),"42U rack, 600 x 1070 mm",APC by Schneider,AR3100,Newark,76K1322,1,,https://www.newark.com/apc/ar3100/rack-cabinet-42u/dp/76K1322,2026-11-22
 C2,Reference pod MQ-POD-10 (10 kW IT),Switched rack PDU 8.6 kW 208 V 3-ph (outlet switching only; MonoQube meter is the record),APC by Schneider,AP8965,CompSource,AP8965,1,,https://www.compsource.com/buy/AP8965/Apc-Schneider-37/Switched-Rack-AP8965-24Outlets-86kW-PDU/,2026-11-22
 C3,Reference pod MQ-POD-10 (10 kW IT),Online UPS 10 kVA / 10 kW 208 V (controller and payload ride-through),APC by Schneider,SRT10KXLT,CDW,3590610,1,,https://www.cdw.com/product/apc-smart-ups-on-line-10kva-10kw-tower-208v-4x-l6-20r-2x-l6-30r-nema-ou/3590610,2026-11-22
-C4,Reference pod MQ-POD-10 (10 kW IT),"Vessel shell 12 x 8 ft: load-rated frame, insulated, EMI-shielded, forklift pockets",(fabricator TBD),MQ-VESSEL,RFQ,,1,,,2026-11-22
+C4,Reference pod MQ-POD-10 (10 kW IT),"Outer shell 12 x 8 ft: load-rated frame, insulated, EMI-shielded, forklift pockets",(fabricator TBD),MQ-SHELL,RFQ,,1,,,2026-11-22
 C5,Reference pod MQ-POD-10 (10 kW IT),Closed-loop cooling sized to IT load,(TBD),MQ-COOL,RFQ,,1,,,2026-11-22
 C6,Reference pod MQ-POD-10 (10 kW IT),"Dual-input transfer switch, UL 1008",(TBD),MQ-ATS,RFQ,,1,,,2026-11-22
 C7,Reference pod MQ-POD-10 (10 kW IT),"Panelboard, main breaker, SPD, feeders (UL 67 / UL 508A panel)",(TBD),MQ-ELEC,RFQ,,1,,,2026-11-22

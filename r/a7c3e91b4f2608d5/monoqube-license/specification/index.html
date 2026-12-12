@@ -44,7 +44,7 @@
 <tr>
 <td>Function</td>
 <td>Meters, gates, and attests power to one compute bay by device identifier; payload independent</td>
-<td>Claims 1, 5, 7 to 12</td>
+<td>DESIGN</td>
 </tr>
 <tr>
 <td>Feeder rating</td>
@@ -69,7 +69,7 @@
 <tr>
 <td>Identity</td>
 <td>Bay tag ATECC608B challenge every 60 s; also RFID, EEPROM, or X.509 device credential</td>
-<td>Claim 20; DESIGN TARGET</td>
+<td>DESIGN TARGET</td>
 </tr>
 <tr>
 <td>Signing</td>
@@ -153,11 +153,11 @@
 </tr>
 </tbody>
 </table></div>
-<h2>Product family</h2>
+<h2>Configurations</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>SKU</th>
+<th>Model</th>
 <th>What</th>
 <th>Target buyer</th>
 </tr>
@@ -285,7 +285,7 @@ print(report.authorized_hours())       # hours with an AR in force and gate clos
 <tr>
 <td>V1</td>
 <td>Ledger tamper detection</td>
-<td>10 attack classes x 1,000 trials on the reference model</td>
+<td>10 attack classes x 1,000 attempts on the reference model</td>
 <td>100% detected</td>
 <td>PASS (MEASURED, model)</td>
 </tr>
@@ -398,7 +398,7 @@ print(report.authorized_hours())       # hours with an AR in force and gate clos
 </table></div>
 <p>Reproduce V1 to V5: <code>07_Measurements/run_all.sh</code>.</p></article>
 <article id="04_Certifications_and_UL_Path"><h1>Certifications and UL Path</h1>
-<p><strong>Status today:</strong> no MonoQube product is listed or certified. Nothing has been submitted to a lab. The cryptographic module chosen for production signing (NXP SE052F) already holds FIPS 140-3 validation (NIST CMVP certificate #5139).</p>
+<p><strong>Status today:</strong> no MonoQube unit is listed or certified. Nothing has been submitted to a lab. The cryptographic module chosen for production signing (NXP SE052F) already holds FIPS 140-3 validation (NIST CMVP certificate #5139).</p>
 <h2>1. Standards matrix</h2>
 <div class="table-wrap"><table>
 <thead>
@@ -456,14 +456,14 @@ print(report.authorized_hours())       # hours with an AR in force and gate clos
 <tr>
 <td>EMC (US)</td>
 <td>FCC Part 15 Subpart B, Class A</td>
-<td>All SKUs</td>
+<td>All models</td>
 <td>Unintentional radiator</td>
 <td>Required</td>
 </tr>
 <tr>
 <td>EMC / safety (EU, UK)</td>
 <td>CE / UKCA: EN 61010-1, EN 55032, EN 55035, RED if wireless</td>
-<td>All SKUs for EU</td>
+<td>All models for EU</td>
 <td>Market access</td>
 <td>Required for EU sales</td>
 </tr>
@@ -479,7 +479,7 @@ print(report.authorized_hours())       # hours with an AR in force and gate clos
 <td>FIPS 140-3</td>
 <td>Signing module</td>
 <td>Federal buyers and lenders' security teams ask</td>
-<td>Met by SE052F (CMVP #5139); product states "uses a FIPS 140-3 validated module"</td>
+<td>Met by SE052F (CMVP #5139); MonoQube states "uses a FIPS 140-3 validated module"</td>
 </tr>
 <tr>
 <td>Cloud service</td>
@@ -498,7 +498,7 @@ print(report.authorized_hours())       # hours with an AR in force and gate clos
 <tr>
 <td>Defense (optional)</td>
 <td>MIL-STD-461 / 810, NIST SP 800-171</td>
-<td>Defense SKU and company</td>
+<td>Defense models and company</td>
 <td>Only for DoD work</td>
 <td>Optional</td>
 </tr>
@@ -506,7 +506,7 @@ print(report.authorized_hours())       # hours with an AR in force and gate clos
 <td>Export</td>
 <td>EAR Category 5 Part 2 (encryption) classification</td>
 <td>Firmware</td>
-<td>Crypto in product; likely mass-market or 5A992 path</td>
+<td>Crypto in the unit; likely mass-market or 5A992 path</td>
 <td>Counsel to confirm</td>
 </tr>
 </tbody>

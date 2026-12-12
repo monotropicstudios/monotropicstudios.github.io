@@ -39,15 +39,15 @@
 <li><strong>ASSUMPTION</strong> means a working value with no measurement or source yet. Each one needs the studio, counsel, or a quote to close.</li>
 </ul>
 <h2>1. What the system does</h2>
-<p>MonoQube moves the trust boundary for compute evidence outside the computer being measured. The hosting infrastructure, not the hosted machine, decides whether a machine may receive power, measures the power it draws, and writes a record that the hosted machine cannot edit. This follows the as-filed PCT/US26/39996 (claims 1 and 25, with dependents 5 to 13, 20, 21, 23, 26 to 29).</p>
-<p>Three properties define the product:</p>
+<p>MonoQube moves the trust boundary for compute evidence outside the computer being measured. The hosting infrastructure, not the hosted machine, decides whether a machine may receive power, measures the power it draws, and writes a record that the hosted machine cannot edit. Patent pending.</p>
+<p>Three properties define MonoQube:</p>
 <ol>
-<li><strong>Gate.</strong> Power reaches a bay only when the runtime controller has verified the device identifier in that bay against a signed authorization record delivered on a channel separate from the device (spec [0030] to [0031]).</li>
-<li><strong>Meter.</strong> Voltage and current are sampled on the feeder by pod-side sensors. The device reports nothing that the meter relies on (claims 13, 28).</li>
-<li><strong>Record.</strong> Every authorization, gate change, metering window, envelope cut-off, tamper and fault event is appended to a hash-chained operating record and sealed by signed checkpoints from a secure element (claims 7 to 12, 29; spec [0039], [0077]).</li>
+<li><strong>Gate.</strong> Power reaches a bay only when the runtime controller has verified the device identifier in that bay against a signed authorization record delivered on a channel separate from the device.</li>
+<li><strong>Meter.</strong> Voltage and current are sampled on the feeder by pod-side sensors. The device reports nothing that the meter relies on.</li>
+<li><strong>Record.</strong> Every authorization, gate change, metering window, envelope cut-off, tamper and fault event is appended to a hash-chained operating record and sealed by signed checkpoints from a secure element.</li>
 </ol>
-<p>What it does not do, stated plainly so no licensee over-reads it: power evidence alone does not prove which algorithm ran or whether a result was correct (as-filed spec [0021]). MonoQube proves which identified hardware was energized, when, for how long, and how much energy it drew, under which authorization.</p>
-<h2>2. Product tiers</h2>
+<p>What it does not do, stated plainly so no licensee over-reads it: power evidence alone does not prove which algorithm ran or whether a result was correct. MonoQube proves which identified hardware was energized, when, for how long, and how much energy it drew, under which authorization.</p>
+<h2>2. Configurations</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -73,12 +73,12 @@
 <tr>
 <td>T3</td>
 <td>MonoQube Pod (MQ-POD)</td>
-<td>Full 12 x 8 ft electrical-equipment vessel with 42U hardware-agnostic bay, dual-input power, UPS, cooling, EMI shielding, and the T1 control plane (from Monotropic Technical Volume D26BZ-DV010-0121)</td>
+<td>Full 12 x 8 ft electrical equipment enclosure with 42U hardware-agnostic bay, dual-input power, UPS, cooling, EMI shielding, and the T1 control plane (from Monotropic Technical Volume D26BZ-DV010-0121)</td>
 <td>Licensed integrator / fabricator</td>
 </tr>
 </tbody>
 </table></div>
-<p>The beachhead in <code>06_Wedge_GTM</code> lands with T1 and T2 because they retrofit into existing racks in days. T3 is the expansion product for sites that need the full vessel.</p>
+<p>The beachhead in <code>06_Wedge_GTM</code> lands with T1 and T2 because they retrofit into existing racks in days. T3 is the expansion for sites that need the full enclosure.</p>
 <h2>3. Block diagram (T1 Meter Module)</h2>
 <figure><img src="../files/01_Engineering/diagrams/mm_block.svg" alt="Meter module block diagram"></figure>
 
@@ -147,9 +147,9 @@
 </table></div>
 <h2>7. Why the architecture is hard to copy without a license</h2>
 <ul>
-<li>The claims cover the combination of <strong>device-identifier authorization, power gating, and pod-side measurement</strong> in a hosting structure, which is the minimum set needed to make the record independent of the payload. A competitor that drops any one leg loses the independence property.</li>
-<li>Software-only metering (in-guest agents, hypervisor counters, BMC telemetry) sits inside the trust boundary being evaluated (spec [0012], [0018], [0019]). That is the gap the product fills.</li>
-<li>Claim scope is pending and unpublished. See <code>04_Licensing/03_IP_Status_and_Claim_Coverage.md</code> for the honest status.</li>
+<li>MonoQube combines <strong>device-identifier authorization, power gating, and pod-side measurement</strong> in a hosting structure, which is the minimum set needed to make the record independent of the payload. A competitor that drops any one leg loses the independence property.</li>
+<li>Software-only metering (in-guest agents, hypervisor counters, BMC telemetry) sits inside the trust boundary being evaluated. That is the gap MonoQube fills.</li>
+<li>Patent pending. Filed August 2026. Nothing is granted. See <code>04_Licensing/03_IP_Status_and_Claim_Coverage.md</code>.</li>
 </ul></article>
 <article id="02_Protocol_Spec_MQ-ATTEST"><h1>MQ-ATTEST v0.9: Metering and Attestation Protocol</h1>
 <p>Status: draft specification for licensees, 22 November 2026. The reference model in <code>07_Measurements/src/monoqube_ref.py</code> implements suite 0x01 below. Production firmware implements suite 0x02.</p>
@@ -305,7 +305,7 @@
 <tr>
 <th>Type</th>
 <th>Body fields</th>
-<th>Claim / spec anchor</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
@@ -317,37 +317,37 @@
 <tr>
 <td>INSERT / REMOVE</td>
 <td>bay, presence</td>
-<td>Claim 12 (insertion, removal event)</td>
+<td>Insertion and removal events</td>
 </tr>
 <tr>
 <td>AUTHZ</td>
 <td>bay, device (tag cert hash), ar_id, state (authorized / unauthorized), reason</td>
-<td>Claims 1, 7, 25, 29</td>
+<td>Authorization decision</td>
 </tr>
 <tr>
 <td>GATE</td>
 <td>bay, gate (closed / open), cause</td>
-<td>Claims 6, 14 to 17, 27</td>
+<td>Power gate state</td>
 </tr>
 <tr>
 <td>METER</td>
 <td>bay, window_ms, energy_mj, peak_mw, vrms_mv[3], irms_ma[4], pf_milli, n_samples</td>
-<td>Claims 7, 12, 19, 22</td>
+<td>Metered power and energy</td>
 </tr>
 <tr>
 <td>ENVELOPE_CUTOFF</td>
 <td>bay, rule (power, current, temp, duration, window), observed, limit</td>
-<td>Spec [0031] to [0033]</td>
+<td>Envelope rule breached</td>
 </tr>
 <tr>
 <td>TAMPER</td>
 <td>source (door, accel, enclosure, tag_mismatch, neutral_imbalance), detail</td>
-<td>Claim 12 (fault-state), spec [0031] enclosure-access condition</td>
+<td>Tamper or enclosure access</td>
 </tr>
 <tr>
 <td>FAULT</td>
 <td>code, detail</td>
-<td>Claim 12</td>
+<td>Fault state</td>
 </tr>
 <tr>
 <td>TIME_SYNC</td>
@@ -357,12 +357,12 @@
 <tr>
 <td>CHECKPOINT</td>
 <td>count, head, se_counter, witness_receipt_of_prev</td>
-<td>Spec [0039], [0077] verifiable summary</td>
+<td>Signed checkpoint, verifiable summary</td>
 </tr>
 <tr>
 <td>SESSION_SUMMARY</td>
 <td>bay, device, ar_id, start_ns, end_ns, active_s, inactive_s, energy_wh, cutoffs, merkle_root</td>
-<td>Claims 10, 11, 21</td>
+<td>Session totals</td>
 </tr>
 <tr>
 <td>KEY_ROTATE</td>
@@ -391,8 +391,8 @@
 </code></pre>
 <p>Rules:</p>
 <ol>
-<li>Neither the tag alone nor the AR alone authorizes power (spec [0031]). Both must match.</li>
-<li>The RC permits the lesser of the requested and the authorized duration (spec [0031]).</li>
+<li>Neither the tag alone nor the AR alone authorizes power. Both must match.</li>
+<li>The RC permits the lesser of the requested and the authorized duration.</li>
 <li><code>max_w</code> default for an NVIDIA DGX B200 class server would be its published maximum of about 14.3 kW (CITED: NVIDIA DGX B200 page). The operator sets the real value.</li>
 <li><code>fail_policy</code> is mandatory. Life-safety codes and the site's electrical design decide whether a controller fault opens or holds the gate. The record always logs which happened.</li>
 </ol>
@@ -405,7 +405,7 @@
 <li>If authorized and the hardware interlock chain is satisfied, RC closes the firmware relay. The contactor closes only if the interlock relay is also closed. RC writes GATE closed.</li>
 <li>If not authorized, RC writes AUTHZ unauthorized and GATE withheld.</li>
 </ol>
-<p>Re-evaluation: the tag challenge repeats every 60 s (configurable) and on any TAMPER interrupt. A failed re-check opens the gate (spec [0003] repeated re-evaluation).</p>
+<p>Re-evaluation: the tag challenge repeats every 60 s (configurable) and on any TAMPER interrupt. A failed re-check opens the gate.</p>
 <h2>7. Metering</h2>
 <ul>
 <li>ADE9000 samples at 8 or 32 kSPS internally and provides RMS, active power, and energy registers. RC reads every metering window (default 1,000 ms).</li>
@@ -417,7 +417,7 @@
 <ul>
 <li>RC writes a CHECKPOINT at least every 1 s and at most every 1,000 records. The SE signs <code>hash</code>. The SE monotonic counter is incremented and its value included, so rolling back F-RAM is detectable.</li>
 <li>RC sends the checkpoint (seq, head, sig) to one or more Witnesses. The witness returns a signed receipt over (pod, seq, head, witness_time). RC stores the receipt in the next CHECKPOINT body.</li>
-<li>Why a witness is required: MEASURED tamper suite (1,000 trials each) detected 100% of edits, deletions, insertions, reorders, replays, backdating, and wrong-key forgeries, and 0% of truncation back to an earlier valid checkpoint when no external copy of the last checkpoint existed. With the verifier holding the last witnessed checkpoint, truncation detection was 100%. Source: <code>07_Measurements/results/tamper.json</code>.</li>
+<li>Why a witness is required: MEASURED tamper suite (1,000 attempts each) detected 100% of edits, deletions, insertions, reorders, replays, backdating, and wrong-key forgeries, and 0% of truncation back to an earlier valid checkpoint when no external copy of the last checkpoint existed. With the verifier holding the last witnessed checkpoint, truncation detection was 100%. Source: <code>07_Measurements/results/tamper.json</code>.</li>
 </ul>
 <h2>9. Verification algorithm (what any third party runs)</h2>
 <p>Input: record bundle, PAK certificate chain, MCA root, optional witness receipts.</p>
@@ -591,7 +591,7 @@
 <tbody>
 <tr>
 <td>Operating record integrity</td>
-<td>The product is the record. If it can be edited, nothing else matters.</td>
+<td>The record is the asset. If it can be edited, nothing else matters.</td>
 </tr>
 <tr>
 <td>Pod Attestation Key (PAK)</td>
@@ -678,7 +678,7 @@
 <tr>
 <td>Tampering with records</td>
 <td>Edit energy values</td>
-<td>Hash chain + signed checkpoints. MEASURED 100% detection across 10 attack classes x 1,000 trials</td>
+<td>Hash chain + signed checkpoints. MEASURED 100% detection across 10 attack classes x 1,000 attempts</td>
 <td>None found in model</td>
 </tr>
 <tr>
@@ -746,13 +746,13 @@
 </ul>
 <h2>5. Limits stated plainly</h2>
 <ol>
-<li>Power evidence does not prove which software ran or that outputs are correct (as-filed spec [0021]). Pairing with a trusted workload signal (GPU confidential-computing attestation, TPM quotes) is an integration option, not a claim.</li>
+<li>Power evidence does not prove which software ran or that outputs are correct. Pairing with a trusted workload signal (GPU confidential-computing attestation, TPM quotes) is an integration option, not something MonoQube asserts.</li>
 <li>The reference model numbers are software results with modeled sensors. Hardware results come from the validation plan.</li>
 <li>No third-party penetration test has been done yet.</li>
 </ol></article>
 <article id="05_Reference_Implementation"><h1>Reference Implementation Layout</h1>
 <h2>1. What exists today (MEASURED, reproducible)</h2>
-<p><code>07_Measurements/</code> is a copy of the reference prototype built 22 November 2026 (source: <code>/workspace/monoqube-mvp-metrics/</code>).</p>
+<p><code>07_Measurements/</code> is a copy of the reference prototype built 22 November 2026 (source: <code>monoqube-reference-metrics</code>).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -876,7 +876,7 @@
 <p>All volumes and dates are ASSUMPTIONS for planning unless marked.</p>
 <h2>1. Build flow for the Meter Module (T1)</h2>
 <ol>
-<li><strong>PCBA (MQ-MAC):</strong> 6-layer board, IPC-A-610 Class 2 minimum (Class 3 for defense SKUs), isolation slot under the ISOW7841, conformal coat on the mains side. Built by an EMS partner.</li>
+<li><strong>PCBA (MQ-MAC):</strong> 6-layer board, IPC-A-610 Class 2 minimum (Class 3 for defense builds), isolation slot under the ISOW7841, conformal coat on the mains side. Built by an EMS partner.</li>
 <li><strong>Programming and key injection:</strong> in a controlled room. The SE052F generates the Pod Attestation Key internally. The station reads the CSR, the issuing CA in an HSM signs it, the cert is written back. No private key exists outside the chip.</li>
 <li><strong>Calibration:</strong> each module is run against a reference power standard at the test points in the validation plan. Gain and phase constants are signed and stored with a cal_id.</li>
 <li><strong>Functional test:</strong> gate cycle, tag challenge, tamper inputs, watchdog trip, record export and verify. A failed unit's key is revoked before scrap.</li>
@@ -910,7 +910,7 @@
 <td>Building department final electrical inspection passed and the unit is live in service, then design freeze</td>
 </tr>
 <tr>
-<td>P2 Listed product</td>
+<td>P2 Listed unit</td>
 <td>100</td>
 <td>Months 7 to 12</td>
 <td>EMS partner, low-volume line; UL 508A panel shop</td>
@@ -1004,7 +1004,7 @@
 <tr>
 <td>CR8350-1000 CT</td>
 <td>Non-stock, 20 week lead</td>
-<td>Contact CR Magnetics; second source split-core CTs (Magnelab SCT-0750-100) for retrofit SKUs</td>
+<td>Contact CR Magnetics; second source split-core CTs (Magnelab SCT-0750-100) for retrofit units</td>
 </tr>
 <tr>
 <td>LC1D95BD contactor</td>

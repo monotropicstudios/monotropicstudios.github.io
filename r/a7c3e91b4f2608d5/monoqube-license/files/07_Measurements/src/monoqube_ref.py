@@ -1,11 +1,11 @@
 """
 MonoQube reference prototype (software model) of payload-independent runtime
-metering and cryptographic attestation, following PCT/US26/39996:
-  - device identity read from an identifier source outside the device (claims 5, 20, 26)
-  - authorization record held by the controller, device cannot alter it (claim 1)
-  - power gated only when authorized, withheld otherwise (claims 1, 6, 25, 27)
-  - power measured by the pod, not reported by the device (claims 13, 19, 22, 28)
-  - operating record binding identity, authorization state, power data (claims 7-12, 29)
+metering and cryptographic attestation. Patent pending:
+  - device identity read from an identifier source outside the device
+  - authorization record held by the controller, device cannot alter it
+  - power gated only when authorized, withheld otherwise
+  - power measured by the pod, not reported by the device
+  - operating record binding identity, authorization state, power data
   - continuous envelope re-evaluation with cut-off (spec, key point 4)
   - cryptographically verifiable summary for an external verifier (spec, key point 6)
 
