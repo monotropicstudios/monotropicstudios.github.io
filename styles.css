@@ -798,3 +798,26 @@ body.is-sent[data-view="inquiry"] .works {
     transition: none;
   }
 }
+
+.founder {
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+}
+.founder a {
+  color: #6f6f6a;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.founder a:hover,
+.founder a:focus-visible {
+  color: #e7e5e0;
+}
