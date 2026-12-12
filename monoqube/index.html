@@ -13,17 +13,146 @@
     <meta property="og:description" content="Every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://monotropicstudios.com/monoqube/" />
-    <meta property="og:image" content="https://monotropicstudios.com/monoqube/og-v3.png" />
+    <meta property="og:image" content="https://monotropicstudios.com/monoqube/product.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="MonoQube" />
+    <meta property="og:image:alt" content="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="MonoQube. The first electrical control plane for compute." />
     <meta name="twitter:description" content="Every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read." />
-    <meta name="twitter:image" content="https://monotropicstudios.com/monoqube/og-v3.png" />
+    <meta name="twitter:image" content="https://monotropicstudios.com/monoqube/product.jpg" />
+    <meta name="twitter:image:alt" content="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="geist-latin-300.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="preload" href="product.jpg" as="image" />
+    <style>
+      .hero {
+        width: min(100%, 68rem);
+        min-height: 0;
+        justify-content: flex-start;
+        padding-top: max(2.5rem, calc(env(safe-area-inset-top) + 1.35rem));
+        padding-bottom: 0.25rem;
+      }
+      .hero-copy {
+        width: min(100%, 40rem);
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .hero .lede {
+        max-width: 36rem;
+      }
+      .hero-visuals {
+        width: min(100%, 64rem);
+        margin: 0.85rem auto 0.15rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.2rem 1.75rem;
+        align-items: center;
+      }
+      .qube-slot {
+        position: relative;
+        width: 100%;
+        height: 12.25rem;
+      }
+      .hero-figure {
+        margin: 0;
+      }
+      .hero-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .hero-figure figcaption,
+      .path figcaption {
+        margin-top: 0.55rem;
+        text-align: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #6f6f6a;
+      }
+      .path {
+        margin: 1.5rem 0 0.2rem;
+      }
+      .path-line {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .path-node {
+        width: min(100%, 16rem);
+        margin: 0;
+        padding: 0.7rem 0.85rem 0.75rem;
+        border: 1px solid #2a2a28;
+        text-align: center;
+      }
+      .path-node p {
+        margin: 0;
+      }
+      .path-name {
+        color: #e7e5e0;
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .path-node-core {
+        border-color: #8d8d88;
+      }
+      .path-job {
+        margin-top: 0.28rem;
+        color: #8d8d88;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+      }
+      .path-arrow {
+        display: block;
+        width: 1.7rem;
+        height: 0.7rem;
+        transform: rotate(90deg);
+        stroke: #8d8d88;
+        fill: none;
+        stroke-width: 1.25;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      @media (min-width: 54rem) {
+        .hero-visuals {
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        }
+        .hero-figure {
+          order: -1;
+        }
+        .qube-slot {
+          height: 18.75rem;
+        }
+        .path-line {
+          flex-direction: row;
+          justify-content: center;
+          align-items: stretch;
+          gap: 0.7rem;
+        }
+        .path-node {
+          width: auto;
+          min-width: 8.5rem;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+        .path-node-core {
+          min-width: 11.5rem;
+        }
+        .path-arrow {
+          width: 2.4rem;
+          height: 0.7rem;
+          align-self: center;
+          transform: none;
+        }
+      }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -41,7 +170,7 @@
             "name": "MonoQube. The first electrical control plane for compute.",
             "description": "Every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read.",
             "url": "https://monotropicstudios.com/monoqube/",
-            "image": "https://monotropicstudios.com/monoqube/og-v3.png",
+            "image": "https://monotropicstudios.com/monoqube/product.jpg",
             "publisher": { "@id": "https://monotropicstudios.com/monoqube/#org" }
           }
         ]
@@ -49,22 +178,56 @@
     </script>
   </head>
   <body>
-    <div class="stage">
-      <canvas id="cube" aria-hidden="true"></canvas>
-      <header class="hero">
+    <header class="hero">
+      <div class="hero-copy">
         <h1 class="mark">MONOQUBE</h1>
         <p class="lede">The first electrical control plane for compute.</p>
+      </div>
+      <div class="hero-visuals">
+        <div class="qube-slot">
+          <canvas id="cube" aria-hidden="true"></canvas>
+        </div>
+        <figure class="hero-figure">
+          <img src="product.jpg" width="1200" height="630" alt="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." fetchpriority="high" />
+          <figcaption>Concept render.</figcaption>
+        </figure>
+      </div>
+      <div class="hero-copy">
         <p class="lede">Every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read.</p>
         <a class="studio" href="/monoqube/demo/">Watch the two minute demo</a>
         <p class="patent">Patent pending.</p>
         <a class="studio" href="https://monotropicstudios.com/">A Monotropic Studios invention</a>
-      </header>
-    </div>
+      </div>
+    </header>
 
     <main class="sheet">
       <section aria-labelledby="works">
         <h2 id="works">How it works</h2>
         <p>It sits in the power path to each machine. It checks the machine's identity and authorization. It gates power. It signs a tamper-evident record of who was powered, when, and how much. It never reads the workload.</p>
+        <figure class="path">
+          <div class="path-line">
+            <div class="path-node">
+              <p class="path-name">Grid power</p>
+            </div>
+            <svg class="path-arrow" viewBox="0 0 48 16" aria-hidden="true" focusable="false">
+              <path d="M2 8 H38" />
+              <path d="M32 3.5 L43 8 L32 12.5" />
+            </svg>
+            <div class="path-node path-node-core">
+              <p class="path-name">MonoQube</p>
+              <p class="path-job">decides power</p>
+              <p class="path-job">meters every watt</p>
+            </div>
+            <svg class="path-arrow" viewBox="0 0 48 16" aria-hidden="true" focusable="false">
+              <path d="M2 8 H38" />
+              <path d="M32 3.5 L43 8 L32 12.5" />
+            </svg>
+            <div class="path-node">
+              <p class="path-name">Compute</p>
+            </div>
+          </div>
+          <figcaption>Power path</figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="pays">
@@ -141,7 +304,7 @@
         <p id="status" class="status" role="status" hidden></p>
       </section>
     </main>
-    <script src="cube.js"></script>
+    <script src="cube.js?v=5"></script>
     <script src="site.js?v=4"></script>
   </body>
 </html>

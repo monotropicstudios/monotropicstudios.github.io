@@ -123,9 +123,9 @@
     context.lineCap = "round";
     context.lineJoin = "round";
 
-    const size = Math.min(w * 0.72, h * 0.46);
+    const size = Math.min(w, h) * 0.96;
     const ox = w * 0.5;
-    const oy = h * 0.38;
+    const oy = h * 0.5;
     let yaw = -0.62;
     let pitch = 0.42;
     let sweep = -1;
