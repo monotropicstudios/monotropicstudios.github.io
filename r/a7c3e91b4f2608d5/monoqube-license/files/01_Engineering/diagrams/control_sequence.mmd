@@ -19,6 +19,6 @@ sequenceDiagram
     end
     C->>SE: CHECKPOINT (signed) every window or K records
   else not authorized
-    C->>SE: append GATE withheld (claims 6, 27)
+    C->>SE: append GATE withheld
   end
   Note over C,K: Envelope breach, AR expiry, tag mismatch on re-check, door open, or watchdog trip opens the gate and logs ENVELOPE_CUTOFF / TAMPER
