@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>MonoQube | Sovereign compute vessel</title>
-    <meta name="description" content="Patent-pending sovereign compute vessel for the edge. Three SKUs, certified once, then deployed again. A Monotropic Studios invention." />
+    <title>MonoQube. The first electrical control plane for compute.</title>
+    <meta name="description" content="Every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read." />
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href="https://monotropicstudios.com/monoqube/" />
-    <meta property="og:title" content="MonoQube" />
-    <meta property="og:description" content="The sovereign compute vessel for the edge. Certified once, then deployed again." />
+    <meta property="og:title" content="MonoQube. The first electrical control plane for compute." />
+    <meta property="og:description" content="Every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://monotropicstudios.com/monoqube/" />
     <meta property="og:image" content="https://monotropicstudios.com/monoqube/og-v2.png" />
@@ -18,8 +18,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="MonoQube" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MonoQube" />
-    <meta name="twitter:description" content="The sovereign compute vessel for the edge. Certified once, then deployed again." />
+    <meta name="twitter:title" content="MonoQube. The first electrical control plane for compute." />
+    <meta name="twitter:description" content="Every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read." />
     <meta name="twitter:image" content="https://monotropicstudios.com/monoqube/og-v2.png" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="geist-latin-300.woff2" as="font" type="font/woff2" crossorigin />
@@ -36,14 +36,12 @@
             "url": "https://monotropicstudios.com/"
           },
           {
-            "@type": "Product",
-            "@id": "https://monotropicstudios.com/monoqube/#product",
-            "name": "MonoQube",
-            "description": "Patent-pending sovereign compute vessel for the edge. A standard chassis is certified once, then deployed again.",
-            "category": "Sovereign compute pod",
-            "brand": { "@type": "Brand", "name": "MonoQube" },
-            "manufacturer": { "@id": "https://monotropicstudios.com/monoqube/#org" },
-            "url": "https://monotropicstudios.com/monoqube/"
+            "@type": "WebPage",
+            "@id": "https://monotropicstudios.com/monoqube/#page",
+            "name": "MonoQube. The first electrical control plane for compute.",
+            "description": "Every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read.",
+            "url": "https://monotropicstudios.com/monoqube/",
+            "publisher": { "@id": "https://monotropicstudios.com/monoqube/#org" }
           }
         ]
       }
@@ -54,73 +52,34 @@
       <canvas id="cube" aria-hidden="true"></canvas>
       <header class="hero">
         <h1 class="mark">MONOQUBE</h1>
-        <p class="lede">The sovereign compute vessel for the edge.</p>
-        <p class="patent">Patent pending: PCT/US26/39996, claiming priority to US provisional applications 63/857,478 and 63/906,799.</p>
+        <p class="lede">The first electrical control plane for compute.</p>
+        <p class="lede">Every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read.</p>
+        <p class="patent">Patent pending.</p>
         <a class="studio" href="https://monotropicstudios.com/">A Monotropic Studios invention</a>
       </header>
     </div>
 
     <main class="sheet">
-      <section aria-labelledby="vessel">
-        <h2 id="vessel">Vessel</h2>
-        <p>Deploy AI, quantum, and cloud infrastructure in weeks, not years. A vendor stack drops into one chassis. UL Solutions certifies that SKU once. The same vessel is then copied to the next site.</p>
-        <p>Tangible, sovereign, and verifiable. The cloud stays an abstraction. This does not.</p>
+      <section aria-labelledby="works">
+        <h2 id="works">How it works</h2>
+        <p>It sits in the power path to each machine. It checks the machine's identity and authorization. It gates power. It signs a tamper-evident record of who was powered, when, and how much. It never reads the workload.</p>
       </section>
 
-      <section aria-labelledby="measure">
-        <h2 id="measure">Measure</h2>
-        <dl>
-          <div class="fact"><dt>Power</dt><dd>Three-phase. Voltage and amperage vary by SKU. UPS is supported.</dd></div>
-          <div class="fact"><dt>Network</dt><dd>10GbE uplink minimum. 100GbE for GPU clusters. A separate out-of-band network.</dd></div>
-          <div class="fact"><dt>Thermal</dt><dd>Self-contained cooling. Ambient range -20 C to 50 C.</dd></div>
-          <div class="fact"><dt>Link</dt><dd>Dual-path isolation, LEO satellite fallback, and an independent control-plane power feed.</dd></div>
-        </dl>
+      <section aria-labelledby="pays">
+        <h2 id="pays">Who pays</h2>
+        <p>Equipment makers license the design. Operators pay per GPU hour.</p>
       </section>
 
-      <section aria-labelledby="line">
-        <h2 id="line">Three SKUs</h2>
-        <dl>
-          <div class="model">
-            <dt>MonoQube-C</dt>
-            <dd>Classical CPU. Control planes, scheduling, and inference. Also the control node for GPU and QPU systems.</dd>
-          </div>
-          <div class="model">
-            <dt>MonoQube-G</dt>
-            <dd>GPU. Multi-GPU and mixed CPU plus GPU nodes for training and inference.</dd>
-          </div>
-          <div class="model">
-            <dt>MonoQube-Q</dt>
-            <dd>Quantum interface. Classical control, FPGA timing, and cryogenic subsystems where the configuration needs them.</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section aria-labelledby="meter">
-        <h2 id="meter">Metering</h2>
-        <p>Static capital cost becomes a utility. Proprietary runtime metering ties the cost of the vessel to the compute it delivers.</p>
-        <ul>
-          <li>Real-time compute usage.</li>
-          <li>Verifiable, automated billing logs.</li>
-          <li>Cryptographic audit trails and tamper-resistant sensors.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="places">
-        <h2 id="places">Where it runs</h2>
-        <p>Defense and national security. Telecom at the cell hub. Hospitals and research that keep data on site. Markets, venues, grids, agriculture, and environmental monitoring.</p>
-        <p class="note">Air-gapped control is supported. Scheduling can be Kubernetes-native. Provisioning can speak Terraform.</p>
-      </section>
-
-      <section aria-labelledby="mvp">
-        <h2 id="mvp">What the MVP shows</h2>
-        <p>This is a software reference model on a server, with a simulated sensor. It is not the production unit. We built a working reference prototype of the MonoQube runtime metering and attestation layer described in PCT/US26/39996 and tested it. Every number here was measured on November 22, 2026, or comes from a public source linked below.</p>
+      <section aria-labelledby="measured">
+        <h2 id="measured">What has been measured</h2>
+        <p>This is a software reference prototype on a server, with a simulated sensor. It is not the hardware build. We built a working software reference prototype of the MonoQube runtime metering and attestation layer and tested it. Every number here was measured on November 22, 2026, or comes from a public source linked below.</p>
         <p>The meter never touches the workload. In a 62 second metered run, 0 bytes of the payload's data showed up in the operating record. We planted a secret in the workload's data and scanned the record for it. It never appeared.</p>
         <p>The record can't be quietly changed. We attacked it 10,000 times across ten methods: editing values, deleting, inserting, reordering, replaying, backdating, and forging signatures, including an attacker who rebuilds the whole hash chain. All 10,000 were caught. Clean records raised 0 false alarms in 200 checks. Rolling the record back to an earlier checkpoint is caught every time the auditor keeps the last checkpoint it received, which is how the system is meant to run.</p>
         <p>It costs the workload almost nothing. With the meter on its own core, the workload ran 1.2% slower at the median. With the meter forced onto the same core, it ran 4.6% slower. The meter used about 6% of one core while sampling 1,000 times a second and signing once a second.</p>
         <p>Signing keeps up with the meter. Each record is signed in 31 microseconds and verified in 86 microseconds (median). One core writes 220,000 records a second and checks 230,000 a second.</p>
         <p>The math is right. Against exact ground truth, metered energy was off by 0.002% on average across 200 one-minute sessions with a modeled 0.5% sensor. With calibration error added, error stayed under 0.62% in every session. Those energy figures show the metering math, not a physical sensor.</p>
         <table>
-          <caption>Measured on the software reference model, November 22, 2026. Simulated sensor. Not the production unit.</caption>
+          <caption>Measured on the software reference prototype, November 22, 2026. Simulated sensor. Not the hardware build.</caption>
           <tbody>
             <tr><th scope="row">Payload data exposed in the record</th><td>0 bytes</td></tr>
             <tr><th scope="row">Tamper attempts detected</th><td>10,000 of 10,000</td></tr>
@@ -143,7 +102,7 @@
 
       <section aria-labelledby="tested">
         <h2 id="tested">How we tested</h2>
-        <p>The prototype runs the controller logic as a separate process from the workload, reads device identity from a tag reader the device can't write to, gates power on an authorization record the device can't change, and signs the record with Ed25519. The workload was SHA-256 and SHA3-256 over 32 MB, pinned to one core, timed over 78 runs per condition. Tamper tests ran 1,000 trials per attack type. Accuracy compared metered energy to the exact integral of a known load. This is a software reference model, not the production unit, and the sensor in the accuracy test is modeled. Physical sensor accuracy will be measured on the first hardware build. The code and raw results reproduce in about six minutes.</p>
+        <p>The prototype runs the controller logic as a separate process from the workload, reads device identity from a tag reader the device can't write to, gates power on an authorization record the device can't change, and signs the record with Ed25519. The workload was SHA-256 and SHA3-256 over 32 MB, pinned to one core, timed over 78 runs per condition. Tamper tests ran 1,000 attempts per attack type. Accuracy compared metered energy to the exact integral of a known load. This is a software reference prototype, not the hardware build, and the sensor in the accuracy test is modeled. Physical sensor accuracy will be measured on the first hardware build. The code and raw results reproduce in about six minutes.</p>
       </section>
 
       <section aria-labelledby="market">
@@ -163,7 +122,7 @@
 
       <section aria-labelledby="cert">
         <h2 id="cert">Certification status</h2>
-        <p>Not yet listed. Certification program planned with a Nationally Recognized Testing Laboratory for product safety, FCC Class A emissions, and cybersecurity. Production signing uses a FIPS 140-3 validated security module. Target dates are set from first build.</p>
+        <p>Not yet listed. Certification program planned with a Nationally Recognized Testing Laboratory for safety, FCC Class A emissions, and cybersecurity. Signing uses a FIPS 140-3 validated security module. Target dates are set from first build.</p>
       </section>
 
       <section class="inquiry" aria-labelledby="ask">
