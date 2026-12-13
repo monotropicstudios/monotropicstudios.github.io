@@ -125,7 +125,7 @@
 
     const size = Math.min(w, h) * 1.02;
     const ox = w * 0.5;
-    const oy = h * 0.46;
+    const oy = h * 0.444;
     let yaw = -0.62;
     let pitch = 0.42;
     let sweep = -1;

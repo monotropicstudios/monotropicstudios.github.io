@@ -217,6 +217,126 @@
       .hero > .demo {
         margin-top: 1.15rem;
       }
+      .hero > .qube-slot,
+      .hero > p {
+        margin-top: 0.7rem;
+      }
+      .hero > .demo {
+        margin-top: 10px;
+      }
+      .demo {
+        align-self: center;
+      }
+      .hero-figure img {
+        aspect-ratio: 1173 / 630;
+        object-fit: cover;
+        object-position: left center;
+      }
+      .hero-figure .caption {
+        margin-top: 10px;
+      }
+      .sheet > section {
+        padding-top: 48px;
+      }
+      .sheet section > h2 + * {
+        margin-top: 16px;
+      }
+      .sheet section > p + p,
+      .sheet section > p + table,
+      .sheet section > p + pre,
+      .sheet section > p + figure,
+      .sheet section > p + ul {
+        margin-top: 0.85rem;
+      }
+      .path .caption {
+        margin-top: 10px;
+        text-align: center;
+      }
+      .path-name,
+      .path-job {
+        white-space: nowrap;
+      }
+      .sheet table caption {
+        margin-bottom: 0.85rem;
+      }
+      .sheet th,
+      .sheet td {
+        vertical-align: top;
+      }
+      .sheet th {
+        width: 62%;
+      }
+      .sheet td {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .sheet section > pre {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 0.85rem;
+        padding: 0.65rem 0.75rem;
+        white-space: pre;
+        overflow-x: auto;
+        word-break: normal;
+        overflow-wrap: normal;
+      }
+      .sources a {
+        white-space: nowrap;
+      }
+      .inquiry .submit {
+        margin-top: 0.85rem;
+      }
+      .sheet {
+        padding-bottom: max(48px, env(safe-area-inset-bottom));
+      }
+      @media (min-width: 40rem) {
+        .sheet > section {
+          padding-top: 64px;
+        }
+      }
+      @media (max-width: 39.99rem) {
+        .path-line {
+          gap: 0.4rem;
+        }
+        .path-node {
+          padding: 0.4rem 0.65rem;
+        }
+        .path-arrow {
+          height: 1.15rem;
+        }
+        .sheet table,
+        .sheet tbody,
+        .sheet tr,
+        .sheet th,
+        .sheet td,
+        .sheet caption {
+          display: block;
+          width: 100%;
+        }
+        .sheet tr {
+          padding: 0.9rem 0;
+          border-top: 1px solid #2a2a28;
+        }
+        .sheet th,
+        .sheet td {
+          border-top: 0;
+          padding: 0;
+        }
+        .sheet th {
+          white-space: normal;
+        }
+        .sheet td {
+          margin-top: 0.25rem;
+          text-align: right;
+          white-space: nowrap;
+        }
+        .inquiry .submit {
+          display: flex;
+          width: 100%;
+          justify-content: flex-start;
+        }
+      }
     </style>
     <script type="application/ld+json">
       {
@@ -330,10 +450,10 @@
       <section aria-labelledby="market">
         <h2 id="market">The market</h2>
         <ul class="sources">
-          <li>U.S. data centers used 176 TWh in 2023, 4.4% of all U.S. electricity, and are projected to reach 325 to 580 TWh by 2028, 6.7% to 12% of the total. Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy Usage Report, December 2024. <a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report.pdf">Report</a></li>
-          <li>The global modular data center market was $29.04 billion in 2024 and is forecast to reach $75.77 billion by 2030 (17.4% CAGR). Grand View Research. <a href="https://www.grandviewresearch.com/industry-analysis/modular-data-center-market-report">Report</a></li>
-          <li>There are 6,100 hospitals in the United States. American Hospital Association, Fast Facts on U.S. Hospitals 2026. <a href="https://www.aha.org/statistics/fast-facts-us-hospitals">Fast facts</a></li>
-          <li>326 U.S. universities hold R1 or R2 research status (187 R1, 139 R2). Carnegie Classifications, 2025 Research Activity Designations. <a href="https://carnegieclassifications.acenet.edu/news/carnegie-classifications-release-2025-research-activity-designations-debut-updated-methodology/">Designations</a></li>
+          <li>U.S. data centers used 176 TWh in 2023, 4.4% of all U.S. electricity, and are projected to reach 325 to 580 TWh by 2028, 6.7% to 12% of the total. Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy Usage Report, December 2024.&nbsp;<a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report.pdf">Report</a></li>
+          <li>The global modular data center market was $29.04 billion in 2024 and is forecast to reach $75.77 billion by 2030 (17.4% CAGR). Grand View Research.&nbsp;<a href="https://www.grandviewresearch.com/industry-analysis/modular-data-center-market-report">Report</a></li>
+          <li>There are 6,100 hospitals in the United States. American Hospital Association, Fast Facts on U.S. Hospitals 2026.&nbsp;<a href="https://www.aha.org/statistics/fast-facts-us-hospitals">Fast facts</a></li>
+          <li>326 U.S. universities hold R1 or R2 research status (187 R1, 139 R2). Carnegie Classifications, 2025 Research Activity Designations.&nbsp;<a href="https://carnegieclassifications.acenet.edu/news/carnegie-classifications-release-2025-research-activity-designations-debut-updated-methodology/">Designations</a></li>
         </ul>
       </section>
 
@@ -361,7 +481,7 @@
         <p id="status" class="status" role="status" hidden></p>
       </section>
     </main>
-    <script src="cube.js?v=6"></script>
+    <script src="cube.js?v=8"></script>
     <script src="site.js?v=4"></script>
   </body>
 </html>
