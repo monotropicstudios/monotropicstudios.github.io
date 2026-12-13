@@ -39,7 +39,6 @@
         padding-top: max(4rem, calc(env(safe-area-inset-top) + 2.5rem));
         padding-bottom: 0;
       }
-      .mark,
       .sheet h2,
       .hero p,
       .sheet p,
@@ -103,11 +102,9 @@
         border-color: #e7e5e0;
         color: #fff;
       }
-      .hero-visuals {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 0.85rem;
-        align-items: stretch;
+      .mark {
+        text-align: center;
+        text-indent: 0.34em;
       }
       .qube-slot {
         position: relative;
@@ -121,6 +118,14 @@
         display: block;
         width: 100%;
         height: auto;
+      }
+      .hero-figure .caption {
+        margin-top: 0.4rem;
+        text-align: center;
+        font-size: 0.72rem;
+        font-weight: 300;
+        line-height: 1.4;
+        color: #6f6f6a;
       }
       .path-line {
         display: flex;
@@ -179,13 +184,6 @@
         text-align: left;
       }
       @media (min-width: 40rem) {
-        .hero-visuals {
-          grid-template-columns: 1fr 1fr;
-          gap: 1.25rem;
-        }
-        .qube-slot {
-          height: auto;
-        }
         .path-line {
           flex-direction: row;
           align-items: stretch;
@@ -239,16 +237,14 @@
   <body>
     <header class="hero">
       <h1 class="mark">MONOQUBE</h1>
-      <div class="hero-visuals">
-        <figure class="hero-figure">
-          <img src="product.jpg" width="1200" height="630" alt="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." fetchpriority="high" />
-        </figure>
-        <div class="qube-slot">
-          <canvas id="cube" aria-hidden="true"></canvas>
-        </div>
+      <div class="qube-slot">
+        <canvas id="cube" aria-hidden="true"></canvas>
       </div>
-      <p class="caption">Concept render.</p>
       <p>MonoQube is the first electrical control plane for compute, and every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read. It is <a href="https://monotropicstudios.com/">a Monotropic Studios invention</a>, and the patent is pending.</p>
+      <figure class="hero-figure">
+        <img src="product.jpg" width="1200" height="630" alt="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." fetchpriority="high" />
+        <p class="caption">Concept render.</p>
+      </figure>
       <a class="demo" href="/monoqube/demo/">Watch the two minute demo</a>
     </header>
 
