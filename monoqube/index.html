@@ -27,35 +27,92 @@
     <link rel="stylesheet" href="styles.css?v=4" />
     <link rel="preload" href="product.jpg" as="image" />
     <style>
+      .hero,
+      .sheet {
+        width: min(100%, 42rem);
+        text-align: left;
+      }
       .hero {
-        width: min(100%, 68rem);
         min-height: 0;
         justify-content: flex-start;
-        padding-top: max(2.5rem, calc(env(safe-area-inset-top) + 1.35rem));
-        padding-bottom: 0.25rem;
+        align-items: stretch;
+        padding-top: max(4rem, calc(env(safe-area-inset-top) + 2.5rem));
+        padding-bottom: 0;
       }
-      .hero-copy {
-        width: min(100%, 40rem);
-        margin-inline: auto;
-        display: flex;
-        flex-direction: column;
+      .mark,
+      .sheet h2,
+      .hero p,
+      .sheet p,
+      .sheet li,
+      .sheet caption,
+      .caption {
+        text-align: left;
+        text-indent: 0;
+      }
+      .hero > * + *,
+      .sheet section > * + *,
+      .sources li + li {
+        margin-top: 0.85rem;
+      }
+      .hero p,
+      .sheet section > p,
+      .sheet section > ul,
+      .sheet section > table,
+      .sheet section > pre,
+      .sheet section > figure,
+      .sheet h2,
+      .sources li,
+      .caption,
+      .demo {
+        margin: 0;
+      }
+      .hero p,
+      .sheet p,
+      .sheet li,
+      .sheet caption,
+      .caption,
+      table {
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+      .caption {
+        color: #8d8d88;
+      }
+      .hero p a,
+      .sheet p a {
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+      }
+      .demo {
+        display: inline-flex;
+        align-self: flex-start;
         align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.45rem 0.9rem;
+        border: 1px solid #8d8d88;
+        background: transparent;
+        color: #e7e5e0;
+        font: inherit;
+        font-size: 1rem;
+        line-height: 1.5;
+        text-decoration: none;
       }
-      .hero .lede {
-        max-width: 36rem;
+      .demo:hover,
+      .demo:focus-visible {
+        border-color: #e7e5e0;
+        color: #fff;
       }
       .hero-visuals {
-        width: min(100%, 64rem);
-        margin: 0.85rem auto 0.15rem;
         display: grid;
         grid-template-columns: 1fr;
-        gap: 0.2rem 1.75rem;
-        align-items: center;
+        gap: 0.85rem;
+        align-items: stretch;
       }
       .qube-slot {
         position: relative;
         width: 100%;
-        height: 12.25rem;
+        height: 12.5rem;
       }
       .hero-figure {
         margin: 0;
@@ -65,53 +122,46 @@
         width: 100%;
         height: auto;
       }
-      .hero-figure figcaption,
-      .path figcaption {
-        margin-top: 0.55rem;
-        text-align: center;
-        font-size: 0.72rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: #6f6f6a;
-      }
-      .path {
-        margin: 1.5rem 0 0.2rem;
-      }
       .path-line {
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 0.35rem;
+        align-items: stretch;
+        gap: 0.85rem;
       }
       .path-node {
-        width: min(100%, 16rem);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.28rem;
+        width: 100%;
         margin: 0;
-        padding: 0.7rem 0.85rem 0.75rem;
+        padding: 0.85rem 0.75rem;
         border: 1px solid #2a2a28;
         text-align: center;
       }
       .path-node p {
         margin: 0;
+        text-align: center;
+        font-size: 0.78rem;
+        line-height: 1.4;
       }
       .path-name {
         color: #e7e5e0;
-        font-size: 0.78rem;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
       }
       .path-node-core {
         border-color: #8d8d88;
       }
       .path-job {
-        margin-top: 0.28rem;
         color: #8d8d88;
-        font-size: 0.72rem;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.02em;
       }
       .path-arrow {
         display: block;
-        width: 1.7rem;
-        height: 0.7rem;
+        width: 1rem;
+        height: 1.7rem;
+        margin-inline: auto;
         transform: rotate(90deg);
         stroke: #8d8d88;
         fill: none;
@@ -119,38 +169,47 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
-      @media (min-width: 54rem) {
+      .inquiry {
+        text-align: left;
+      }
+      .inquiry label {
+        text-indent: 0;
+      }
+      .inquiry textarea {
+        text-align: left;
+      }
+      @media (min-width: 40rem) {
         .hero-visuals {
-          grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        }
-        .hero-figure {
-          order: -1;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.25rem;
         }
         .qube-slot {
-          height: 18.75rem;
+          height: auto;
         }
         .path-line {
           flex-direction: row;
-          justify-content: center;
           align-items: stretch;
           gap: 0.7rem;
         }
         .path-node {
+          flex: 1 1 0;
           width: auto;
-          min-width: 8.5rem;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-        }
-        .path-node-core {
-          min-width: 11.5rem;
+          min-height: 6.75rem;
         }
         .path-arrow {
-          width: 2.4rem;
-          height: 0.7rem;
+          width: 1.7rem;
+          height: 1rem;
           align-self: center;
+          margin-inline: 0;
           transform: none;
+          flex: 0 0 auto;
         }
+      }
+      .hero > * + *,
+      .sheet section > * + *,
+      .sources li + li,
+      .path > * + * {
+        margin-top: 0.85rem;
       }
     </style>
     <script type="application/ld+json">
@@ -179,31 +238,24 @@
   </head>
   <body>
     <header class="hero">
-      <div class="hero-copy">
-        <h1 class="mark">MONOQUBE</h1>
-        <p class="lede">The first electrical control plane for compute.</p>
-      </div>
+      <h1 class="mark">MONOQUBE</h1>
       <div class="hero-visuals">
+        <figure class="hero-figure">
+          <img src="product.jpg" width="1200" height="630" alt="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." fetchpriority="high" />
+        </figure>
         <div class="qube-slot">
           <canvas id="cube" aria-hidden="true"></canvas>
         </div>
-        <figure class="hero-figure">
-          <img src="product.jpg" width="1200" height="630" alt="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." fetchpriority="high" />
-          <figcaption>Concept render.</figcaption>
-        </figure>
       </div>
-      <div class="hero-copy">
-        <p class="lede">Every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read.</p>
-        <a class="studio" href="/monoqube/demo/">Watch the two minute demo</a>
-        <p class="patent">Patent pending.</p>
-        <a class="studio" href="https://monotropicstudios.com/">A Monotropic Studios invention</a>
-      </div>
+      <p class="caption">Concept render.</p>
+      <p>MonoQube is the first electrical control plane for compute, and every watt passes through it before compute runs. It decides whether a machine gets power and signs a record of every watt it draws. The work itself is never read. It is <a href="https://monotropicstudios.com/">a Monotropic Studios invention</a>, and the patent is pending.</p>
+      <a class="demo" href="/monoqube/demo/">Watch the two minute demo</a>
     </header>
 
     <main class="sheet">
       <section aria-labelledby="works">
         <h2 id="works">How it works</h2>
-        <p>It sits in the power path to each machine. It checks the machine's identity and authorization. It gates power. It signs a tamper-evident record of who was powered, when, and how much. It never reads the workload.</p>
+        <p>It sits in the power path to each machine and checks the machine's identity and authorization before it gates power. It signs a tamper-evident record of who was powered, when, and how much. It never reads the workload.</p>
         <figure class="path">
           <div class="path-line">
             <div class="path-node">
@@ -226,13 +278,13 @@
               <p class="path-name">Compute</p>
             </div>
           </div>
-          <figcaption>Power path</figcaption>
+          <p class="caption">Power path.</p>
         </figure>
       </section>
 
       <section aria-labelledby="pays">
         <h2 id="pays">Who pays</h2>
-        <p>Equipment makers license the design. Operators pay per GPU hour.</p>
+        <p>Equipment makers license the design. Operators pay per GPU hour. Licensing questions go in the form at the bottom of this page.</p>
       </section>
 
       <section aria-labelledby="measured">
@@ -260,14 +312,15 @@
 
       <section aria-labelledby="auditors">
         <h2 id="auditors">What auditors get</h2>
-        <p>A plain JSON operating record. Each entry carries the pod, a sequence number, the bay, the device identity read from its tag, the authorization state, the power gate state, measured energy and peak power for the window, and a link to the entry before it. Signed checkpoints let anyone with the public key verify the full history without trusting the pod's storage or the hosted machine.</p>
+        <p>Auditors get a plain JSON operating record. Each entry carries the pod, a sequence number, the bay, the device identity read from its tag, the authorization state, the power gate state, measured energy and peak power for the window, and a link to the entry before it. Signed checkpoints let anyone with the public key verify the full history without trusting the pod's storage or the hosted machine.</p>
         <pre>{&quot;pod&quot;:&quot;POD-REF-1&quot;,&quot;seq&quot;:1,&quot;type&quot;:&quot;meter&quot;,&quot;bay&quot;:1,&quot;device&quot;:&quot;DEV-A&quot;,&quot;energy_mj&quot;:174705,&quot;peak_mw&quot;:403748,&quot;n&quot;:1001,&quot;prev&quot;:&quot;e839...d902&quot;,&quot;hash&quot;:&quot;3a32...3f96&quot;}
 {&quot;pod&quot;:&quot;POD-REF-1&quot;,&quot;seq&quot;:2,&quot;type&quot;:&quot;checkpoint&quot;,&quot;count&quot;:2,&quot;hash&quot;:&quot;fb20...5f5c&quot;,&quot;sig&quot;:&quot;adb2...df07&quot;}</pre>
       </section>
 
       <section aria-labelledby="tested">
         <h2 id="tested">How we tested</h2>
-        <p>The prototype runs the controller logic as a separate process from the workload, reads device identity from a tag reader the device can't write to, gates power on an authorization record the device can't change, and signs the record with Ed25519. The workload was SHA-256 and SHA3-256 over 32 MB, pinned to one core, timed over 78 runs per condition. Tamper tests ran 1,000 attempts per attack type. Accuracy compared metered energy to the exact integral of a known load. This is a software reference prototype, not the hardware build, and the sensor in the accuracy test is modeled. Physical sensor accuracy will be measured on the first hardware build. The code and raw results reproduce in about six minutes.</p>
+        <p>The prototype runs the controller logic as a separate process from the workload, reads device identity from a tag reader the device can't write to, gates power on an authorization record the device can't change, and signs the record with Ed25519. The workload was SHA-256 and SHA3-256 over 32 MB, pinned to one core, timed over 78 runs per condition. Tamper tests ran 1,000 attempts per attack type.</p>
+        <p>Accuracy compared metered energy to the exact integral of a known load. This is a software reference prototype, not the hardware build, and the sensor in the accuracy test is modeled. Physical sensor accuracy will be measured on the first hardware build. The code and raw results reproduce in about six minutes.</p>
       </section>
 
       <section aria-labelledby="market">
@@ -282,12 +335,12 @@
 
       <section aria-labelledby="live">
         <h2 id="live">Live</h2>
-        <p>MonoQube follows the building department path for electrical equipment. The unit is permitted, delivered, and electrified. It passes final electrical inspection. Then it goes live in service.</p>
+        <p>MonoQube follows the building department path for electrical equipment. The unit is permitted, delivered, and electrified, and it passes final electrical inspection. It then goes live in service.</p>
       </section>
 
       <section aria-labelledby="cert">
         <h2 id="cert">Certification status</h2>
-        <p>Not yet listed. Certification program planned with a Nationally Recognized Testing Laboratory for safety, FCC Class A emissions, and cybersecurity. Signing uses a FIPS 140-3 validated security module. Target dates are set from first build.</p>
+        <p>It is not yet listed. A certification program is planned with a Nationally Recognized Testing Laboratory for safety, FCC Class A emissions, and cybersecurity, and signing uses a FIPS 140-3 validated security module. Target dates are set from first build.</p>
       </section>
 
       <section class="inquiry" aria-labelledby="ask">
