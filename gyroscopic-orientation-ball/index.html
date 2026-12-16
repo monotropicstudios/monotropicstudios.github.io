@@ -23,23 +23,23 @@
     <meta name="twitter:image" content="https://monotropicstudios.com/gyroscopic-orientation-ball/og-v2.jpg" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/monoqube/geist-latin-300.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/monoqube/styles.css" />
+    <link rel="stylesheet" href="/monoqube/styles.css?v=5" />
     <style>
       .hero { width: min(100%, 42rem); min-height: 0; justify-content: flex-start; padding-top: max(4rem, calc(env(safe-area-inset-top) + 2.5rem)); padding-bottom: 0; }
       .mark { font-size: clamp(1.05rem, 4.2vw, 1.6rem); }
-      @media (min-width: 30rem) { .mark { white-space: nowrap; } }
-      .headline { margin: 1.6rem 0 0; font-weight: 300; font-size: clamp(1.9rem, 6.4vw, 3rem); line-height: 1.12; letter-spacing: -0.01em; text-align: center; text-wrap: balance; color: #e7e5e0; }
-      .hero .lede { margin-top: 1.4rem; max-width: 34rem; margin-inline: auto; text-wrap: balance; }
-      .hero .kind { margin: 1.1rem 0 0; text-align: center; font-size: 0.72rem; letter-spacing: 0.28em; text-indent: 0.28em; text-transform: uppercase; color: #8d8d88; }
+      @media (min-width: 480px) { .mark { white-space: nowrap; } }
+      .headline { margin: var(--space-6) 0 0; font-weight: var(--weight-light); font-size: clamp(1.9rem, 6.4vw, 3rem); line-height: var(--leading-tight); letter-spacing: -0.01em; text-align: center; text-wrap: balance; color: var(--text-primary); }
+      .hero .lede { margin-top: var(--space-5); max-width: min(34rem, var(--measure)); margin-inline: auto; text-wrap: balance; }
+      .hero .kind { margin: var(--space-4) 0 0; text-align: center; font-size: var(--text-xs); letter-spacing: 0.28em; text-indent: 0.28em; text-transform: uppercase; color: var(--text-muted); }
       figure { margin: 0; }
       figure img { display: block; width: 100%; height: auto; }
       .hero-figure { margin: 3rem auto 0; }
       .cutaway { margin: 1.4rem 0 1.1rem; }
-      figcaption { margin-top: 0.6rem; text-align: center; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #6f6f6a; }
-      .scenes .scene { padding: 1.1rem 0; border-top: 1px solid #2a2a28; }
-      .scenes .scene:last-child { border-bottom: 1px solid #2a2a28; }
-      .scenes h3 { margin: 0 0 0.45rem; font: inherit; font-weight: 400; color: #e7e5e0; }
-      .scenes p { margin: 0; color: #c8c6c0; }
+      figcaption { margin-top: var(--space-2); text-align: center; font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); }
+      .scenes .scene { padding: var(--space-4) 0; border-top: 1px solid var(--border-divider); }
+      .scenes .scene:last-child { border-bottom: 1px solid var(--border-divider); }
+      .scenes h3 { margin: 0 0 var(--space-2); font: inherit; font-weight: var(--weight-regular); color: var(--text-primary); }
+      .scenes p { margin: 0; color: var(--text-secondary); }
       .cues .fact dt { padding-top: 0.1rem; }
       a.src { text-decoration: underline; text-underline-offset: 0.18em; }
     </style>

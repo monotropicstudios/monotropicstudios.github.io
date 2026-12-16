@@ -1,3 +1,98 @@
+/* Design tokens. This block is copied at the top of styles.css, audiobook.css,
+   and monoqube/styles.css so each page still loads a single stylesheet.
+   Breakpoints: 480px, 640px, 768px, 1024px. */
+:root {
+  /* color */
+  --bg: #000000;
+  --text-primary: #e7e5e0; /* 16.68:1 on black */
+  --text-secondary: #c8c6c0; /* 12.29:1 */
+  --text-muted: #9c9c96; /* 7.61:1; replaces #6f6f6a (4.16:1) and #8d8d88 */
+  --text-hover: #ffffff;
+  --surface-image: #111111;
+  /* Opaque enough that a full-white line behind the glyphs still clears 4.5:1 for muted text. */
+  --surface-card: rgba(0, 0, 0, 0.92);
+  --surface-scrim: rgba(0, 0, 0, 0.94);
+
+  /* borders, radii */
+  --border-subtle: rgba(255, 255, 255, 0.36);
+  --border-strong: rgba(255, 255, 255, 0.72);
+  --border-divider: #2a2a28;
+  --radius-0: 0;
+  --radius-round: 50%;
+  --shadow-none: none;
+
+  /* focus */
+  --focus-ring: #e7e5e0;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  /* type */
+  --font-sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.5rem;
+  --text-xl: clamp(1.75rem, 4vw, 2.5rem);
+  --text-display: clamp(1.4rem, 7.4vw, 4.6rem);
+  --leading-tight: 1.15;
+  --leading-heading: 1.25;
+  --leading-body: 1.55;
+  --tracking-label: 0.18em;
+  --tracking-heading: 0.24em;
+  --tracking-mark: 0.34em;
+  --tracking-wordmark: 0.42em;
+  --measure: 68ch;
+
+  /* spacing, 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* layout */
+  --page-gutter: 20px;
+  --content-book: 30rem;
+  --content-category: 40rem;
+  --content-invention: 42rem;
+  --content-home: 68rem;
+  --tile-w: 280px;
+  --thumb-w: 72px;
+  --thumb-ratio: 4 / 5;
+  --tap-min: 44px;
+  --tap-aa: 24px;
+
+  /* motion */
+  --dur-fast: 160ms;
+  --dur-panel: 420ms;
+  --ease-out: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+:where(a, button, input, textarea, summary) {
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+:where(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, input, textarea, summary) {
+    transition: none;
+  }
+}
+
 @font-face {
   font-family: "Geist";
   font-style: normal;
@@ -21,16 +116,16 @@
 }
 
 html {
-  background: #000;
+  background: var(--bg);
   color-scheme: dark;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: #000;
-  color: #e7e5e0;
-  font-family: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
   font-weight: 300;
   font-size: 16px;
   line-height: 1.5;
@@ -39,8 +134,8 @@ body {
 }
 
 ::selection {
-  background: #e7e5e0;
-  color: #000;
+  background: var(--text-primary);
+  color: var(--bg);
 }
 
 a {
@@ -97,14 +192,14 @@ a {
 }
 
 .lede {
-  color: #e7e5e0;
+  color: var(--text-primary);
 }
 
 .patent,
 .studio,
 .note,
 dt {
-  color: #8d8d88;
+  color: var(--text-muted);
 }
 
 .studio {
@@ -120,12 +215,12 @@ dt {
 
 .studio:hover,
 .studio:focus-visible {
-  color: #e7e5e0;
+  color: var(--text-primary);
 }
 
 .sheet {
-  width: min(100%, 42rem);
-  padding-bottom: max(4rem, calc(env(safe-area-inset-bottom) + 2.5rem));
+  width: min(100%, var(--content-invention));
+  padding-bottom: max(var(--space-12), calc(env(safe-area-inset-bottom) + 2.5rem));
 }
 
 table {
@@ -138,14 +233,14 @@ table {
 caption {
   margin-bottom: 0.75rem;
   text-align: left;
-  color: #8d8d88;
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
 th,
 td {
   padding: 0.65rem 0;
-  border-top: 1px solid #2a2a28;
+  border-top: 1px solid var(--border-divider);
   vertical-align: top;
   text-align: left;
   font-weight: 300;
@@ -154,7 +249,7 @@ td {
 th {
   width: 62%;
   padding-right: 1rem;
-  color: #c8c6c0;
+  color: var(--text-secondary);
 }
 
 .sources li {
@@ -170,7 +265,7 @@ pre {
   margin: 0.4rem 0 0;
   padding: 0;
   overflow: auto;
-  color: #c8c6c0;
+  color: var(--text-secondary);
   font-size: 0.78rem;
   line-height: 1.45;
   white-space: pre-wrap;
@@ -188,7 +283,7 @@ h2 {
   letter-spacing: 0.28em;
   text-indent: 0.28em;
   text-transform: uppercase;
-  color: #8d8d88;
+  color: var(--text-muted);
   font-weight: 400;
 }
 
@@ -209,7 +304,7 @@ ul {
   grid-template-columns: 7.5rem 1fr;
   gap: 0.75rem 1rem;
   padding: 0.85rem 0;
-  border-top: 1px solid #2a2a28;
+  border-top: 1px solid var(--border-divider);
 }
 
 .model dt,
@@ -241,26 +336,28 @@ textarea {
   min-height: 6.5rem;
   margin: 0;
   padding: 0.7rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-0);
   resize: vertical;
-  background: transparent;
-  color: #e7e5e0;
+  background: var(--surface-card);
+  color: var(--text-primary);
   font: inherit;
   font-size: 16px;
   line-height: 1.7;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  caret-color: #e7e5e0;
+  caret-color: var(--text-primary);
 }
 
 textarea:focus {
   outline: none;
 }
 
-textarea:focus-visible {
-  outline: 1px solid #8d8d88;
-  outline-offset: 6px;
+textarea:focus:focus-visible {
+  border: 1px solid var(--border-strong);
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 .honey {
@@ -289,7 +386,7 @@ textarea:focus-visible {
   padding: 0.4rem 0.2rem;
   border: 0;
   background: transparent;
-  color: #e7e5e0;
+  color: var(--text-primary);
   font: inherit;
   letter-spacing: 0.24em;
   text-indent: 0.24em;
@@ -298,11 +395,11 @@ textarea:focus-visible {
 
 .submit:hover,
 .submit:focus-visible {
-  color: #fff;
+  color: var(--text-hover);
 }
 
 .submit:disabled {
-  color: #6f6f6a;
+  color: var(--text-muted);
   cursor: default;
 }
 
@@ -313,10 +410,10 @@ textarea:focus-visible {
 }
 
 .status.is-received {
-  color: #e7e5e0;
+  color: var(--text-primary);
 }
 
-@media (max-width: 36rem) {
+@media (max-width: 640px) {
   .model,
   .fact {
     grid-template-columns: 1fr;
@@ -342,7 +439,7 @@ textarea:focus-visible {
   margin: 0;
   overflow: hidden;
   background: transparent;
-  color: #e7e5e0;
+  color: var(--text-primary);
   text-align: center;
   transform-origin: center center;
   pointer-events: none;
@@ -357,7 +454,7 @@ textarea:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #000;
+  background: var(--bg);
 }
 
 .arrived a {
@@ -366,14 +463,67 @@ textarea:focus-visible {
   justify-content: center;
   min-height: 44px;
   padding: 0.15rem 0.4rem;
-  color: #c8c6c0;
+  color: var(--text-secondary);
   text-decoration: none;
   letter-spacing: 0.08em;
 }
 
 .arrived a:hover,
 .arrived a:focus-visible {
-  color: #fff;
+  color: var(--text-hover);
+}
+
+p,
+.lede,
+.headline {
+  max-width: var(--measure);
+}
+
+h2 {
+  font-size: var(--text-xs);
+  letter-spacing: 0.28em;
+}
+
+.hero p,
+.sheet p {
+  margin-inline: auto;
+}
+
+@media (hover: hover) {
+  .sheet a:hover,
+  .hero a:hover,
+  .arrived a:hover,
+  .submit:hover {
+    color: var(--text-hover);
+  }
+
+  .studio:hover {
+    color: var(--text-primary);
+  }
+}
+
+@media (max-width: 768px) {
+  .studio,
+  .sources a,
+  .arrived a {
+    position: relative;
+  }
+
+  .studio::after,
+  .sources a::after,
+  .arrived a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, var(--tap-aa));
+    height: var(--tap-min);
+    transform: translate(-50%, -50%);
+  }
+}
+
+.headline {
+  margin-inline: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

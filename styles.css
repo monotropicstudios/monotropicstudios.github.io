@@ -1,3 +1,98 @@
+/* Design tokens. This block is copied at the top of styles.css, audiobook.css,
+   and monoqube/styles.css so each page still loads a single stylesheet.
+   Breakpoints: 480px, 640px, 768px, 1024px. */
+:root {
+  /* color */
+  --bg: #000000;
+  --text-primary: #e7e5e0; /* 16.68:1 on black */
+  --text-secondary: #c8c6c0; /* 12.29:1 */
+  --text-muted: #9c9c96; /* 7.61:1; replaces #6f6f6a (4.16:1) and #8d8d88 */
+  --text-hover: #ffffff;
+  --surface-image: #111111;
+  /* Opaque enough that a full-white line behind the glyphs still clears 4.5:1 for muted text. */
+  --surface-card: rgba(0, 0, 0, 0.92);
+  --surface-scrim: rgba(0, 0, 0, 0.94);
+
+  /* borders, radii */
+  --border-subtle: rgba(255, 255, 255, 0.36);
+  --border-strong: rgba(255, 255, 255, 0.72);
+  --border-divider: #2a2a28;
+  --radius-0: 0;
+  --radius-round: 50%;
+  --shadow-none: none;
+
+  /* focus */
+  --focus-ring: #e7e5e0;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  /* type */
+  --font-sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.5rem;
+  --text-xl: clamp(1.75rem, 4vw, 2.5rem);
+  --text-display: clamp(1.4rem, 7.4vw, 4.6rem);
+  --leading-tight: 1.15;
+  --leading-heading: 1.25;
+  --leading-body: 1.55;
+  --tracking-label: 0.18em;
+  --tracking-heading: 0.24em;
+  --tracking-mark: 0.34em;
+  --tracking-wordmark: 0.42em;
+  --measure: 68ch;
+
+  /* spacing, 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* layout */
+  --page-gutter: 20px;
+  --content-book: 30rem;
+  --content-category: 40rem;
+  --content-invention: 42rem;
+  --content-home: 68rem;
+  --tile-w: 280px;
+  --thumb-w: 72px;
+  --thumb-ratio: 4 / 5;
+  --tap-min: 44px;
+  --tap-aa: 24px;
+
+  /* motion */
+  --dur-fast: 160ms;
+  --dur-panel: 420ms;
+  --ease-out: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+:where(a, button, input, textarea, summary) {
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+:where(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, input, textarea, summary) {
+    transition: none;
+  }
+}
+
 @font-face {
   font-family: "Geist";
   font-style: normal;
@@ -25,9 +120,9 @@
 html {
   height: 100%;
   overflow: hidden;
-  background: #000;
+  background: var(--bg);
   color-scheme: dark;
-  scrollbar-color: #2c2c2c #000;
+  scrollbar-color: #2c2c2c var(--bg);
   overscroll-behavior: none;
   overscroll-behavior-y: none;
   touch-action: none;
@@ -44,9 +139,9 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #000;
-  color: #e7e5e0;
-  font-family: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
   font-weight: 300;
   font-size: 16px;
   line-height: 1.5;
@@ -62,8 +157,8 @@ body {
 }
 
 ::selection {
-  background: #e7e5e0;
-  color: #000;
+  background: var(--text-primary);
+  color: var(--bg);
 }
 
 #field {
@@ -119,12 +214,17 @@ body[data-view="inquiry"] h1 {
 
 .word {
   display: block;
-  font-weight: 300;
-  font-size: clamp(1.4rem, 7.4vw, 4.6rem);
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  font-weight: var(--weight-light);
+  font-size: var(--text-display);
   line-height: 1;
   letter-spacing: clamp(0.2em, 2.8vw, 0.46em);
   text-indent: clamp(0.2em, 2.8vw, 0.46em);
-  color: #e7e5e0;
+  color: var(--text-primary);
   white-space: nowrap;
   cursor: default;
   user-select: none;
@@ -134,7 +234,10 @@ body[data-view="inquiry"] h1 {
 
 .line {
   display: block;
-  max-width: 34rem;
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: min(34rem, 100%);
   margin-top: clamp(0.95rem, 2.4vw, 1.35rem);
   margin-inline: auto;
   font-weight: 300;
@@ -144,7 +247,7 @@ body[data-view="inquiry"] h1 {
   text-indent: 0;
   text-wrap: balance;
   hyphens: none;
-  color: #9c9c96;
+  color: var(--text-muted);
   cursor: default;
   user-select: none;
   -webkit-user-select: none;
@@ -179,12 +282,12 @@ body[data-view="inquiry"] h1 {
 
 #open.hidden-trigger:hover,
 #open.hidden-trigger:focus-visible {
-  color: #e7e5e0;
+  color: var(--text-primary);
 }
 
 #open.hidden-trigger:focus-visible {
-  outline: 1px solid rgba(231, 229, 224, 0.55);
-  outline-offset: 3px;
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 label,
@@ -253,7 +356,7 @@ body[data-view="inquiry"] .panel-inner {
   font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.08em;
-  color: #9c9c96;
+  color: var(--text-muted);
 }
 
 .field input,
@@ -265,10 +368,10 @@ body[data-view="inquiry"] .panel-inner {
   margin: 0;
   padding: 0.45rem 0 0.55rem;
   border: 0;
-  border-bottom: 1px solid rgba(231, 229, 224, 0.32);
+  border-bottom: 1px solid var(--border-subtle);
   border-radius: 0;
   background: transparent;
-  color: #e7e5e0;
+  color: var(--text-primary);
   font: inherit;
   font-size: 16px;
   font-weight: 400;
@@ -288,14 +391,14 @@ body[data-view="inquiry"] .panel-inner {
 
 .field input:focus,
 .field textarea:focus {
-  border-bottom-color: #e7e5e0;
+  border-bottom-color: var(--text-primary);
 }
 
 .field input:-webkit-autofill,
 .field textarea:-webkit-autofill {
-  -webkit-text-fill-color: #e7e5e0;
-  caret-color: #e7e5e0;
-  box-shadow: 0 0 0 1000px #000 inset;
+  -webkit-text-fill-color: var(--text-primary);
+  caret-color: var(--text-primary);
+  box-shadow: 0 0 0 1000px var(--bg) inset;
   transition: background-color 99999s ease-out;
 }
 
@@ -303,9 +406,9 @@ body[data-view="inquiry"] .panel-inner {
   margin: 0.45rem 0 0;
   padding: 0.4rem 0;
   border: 0;
-  border-bottom: 1px solid rgba(231, 229, 224, 0.55);
+  border-bottom: 1px solid var(--border-strong);
   background: none;
-  color: #e7e5e0;
+  color: var(--text-primary);
   font: inherit;
   font-size: 0.78rem;
   font-weight: 400;
@@ -318,7 +421,7 @@ body[data-view="inquiry"] .panel-inner {
 
 .submit:hover,
 .submit:focus-visible {
-  border-bottom-color: #e7e5e0;
+  border-bottom-color: var(--text-primary);
 }
 
 .submit:focus {
@@ -326,8 +429,8 @@ body[data-view="inquiry"] .panel-inner {
 }
 
 .submit:focus-visible {
-  outline: 1px solid rgba(231, 229, 224, 0.9);
-  outline-offset: 6px;
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 .submit:disabled {
@@ -341,12 +444,12 @@ body[data-view="inquiry"] .panel-inner {
   font-weight: 300;
   font-size: 0.95rem;
   letter-spacing: 0.02em;
-  color: #9c9c96;
+  color: var(--text-muted);
 }
 
 .status.is-received {
   margin-top: 0.35rem;
-  color: #e7e5e0;
+  color: var(--text-primary);
   letter-spacing: 0.12em;
 }
 
@@ -367,7 +470,7 @@ body[data-view="inquiry"] .panel-inner {
   padding: 0;
   border: 0;
   background: none;
-  color: #9c9c96;
+  color: var(--text-muted);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -386,7 +489,7 @@ body[data-view="inquiry"] .panel-inner {
 
 .close:hover,
 .close:focus-visible {
-  color: #e7e5e0;
+  color: var(--text-primary);
 }
 
 .close:focus {
@@ -394,8 +497,8 @@ body[data-view="inquiry"] .panel-inner {
 }
 
 .close:focus-visible svg {
-  outline: 1px solid rgba(231, 229, 224, 0.9);
-  outline-offset: 5px;
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 @media (max-height: 520px) {
@@ -475,7 +578,7 @@ body[data-view="inquiry"] .panel-inner {
   margin-bottom: 0.2rem;
   font-size: 0.8rem;
   letter-spacing: 0.24em;
-  color: #e7e5e0;
+  color: var(--text-primary);
   cursor: default;
 }
 
@@ -489,7 +592,7 @@ body[data-view="inquiry"] .panel-inner {
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  caret-color: #e7e5e0;
+  caret-color: var(--text-primary);
   cursor: default;
 }
 
@@ -585,14 +688,14 @@ body[data-view="inquiry"] .cluster {
   justify-content: center;
   min-height: 44px;
   padding: 0.15rem 0.4rem;
-  color: #c8c6c0;
+  color: var(--text-secondary);
   text-decoration: none;
   letter-spacing: 0.08em;
 }
 
 .work-list a:hover,
 .work-list a:focus-visible {
-  color: #fff;
+  color: var(--text-hover);
 }
 
 .work-list a:focus {
@@ -600,8 +703,8 @@ body[data-view="inquiry"] .cluster {
 }
 
 .work-list a:focus-visible {
-  outline: 1px solid rgba(255, 255, 255, 0.7);
-  outline-offset: 4px;
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 body[data-view="inquiry"] .panel.is-open {
@@ -653,7 +756,7 @@ body[data-view="inquiry"] #form {
   flex: 0 0 auto;
   width: min(9.5rem, 100%);
   margin: 1.25rem auto 0;
-  background: #000;
+  background: var(--bg);
 }
 
 body[data-view="inquiry"] #zone {
@@ -665,7 +768,7 @@ body[data-view="inquiry"] .field textarea {
   min-height: 12rem;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   body[data-view="inquiry"] #form {
     margin-top: 1.15rem;
   }
@@ -708,7 +811,7 @@ body[data-view="inquiry"] .work-list li {
 body[data-view="inquiry"] #form {
   width: min(480px, calc(100% - 2rem));
   margin-top: 1.35rem;
-  background: transparent;
+  background: var(--surface-card);
 }
 
 body[data-view="inquiry"] .field {
@@ -727,12 +830,19 @@ body[data-view="inquiry"] .field textarea:focus {
   min-height: 140px;
   max-height: 140px;
   padding: 0.7rem 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-0);
+  background: var(--surface-card);
   resize: none;
 }
 
-@media (max-width: 520px) {
+body[data-view="inquiry"] .field textarea:focus:focus-visible {
+  border: 1px solid var(--border-strong);
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (max-width: 480px) {
   body[data-view="inquiry"] .field textarea,
   body[data-view="inquiry"] .field textarea:focus {
     height: 120px;
@@ -785,8 +895,8 @@ body.is-sent[data-view="inquiry"] .works {
   box-sizing: border-box;
   margin: 0;
   overflow: hidden;
-  background: #000;
-  color: #e7e5e0;
+  background: var(--bg);
+  color: var(--text-primary);
   text-align: center;
   transform-origin: center center;
   pointer-events: none;
@@ -796,5 +906,57 @@ body.is-sent[data-view="inquiry"] .works {
 @media (prefers-reduced-motion: reduce) {
   .depart {
     transition: none;
+  }
+}
+
+/* Soft plates so the line field stays visible around the words. */
+.word::before,
+.line::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, var(--surface-scrim) 0%, var(--surface-scrim) 68%, transparent 100%);
+}
+
+.word::before {
+  inset: -0.22em -0.16em;
+}
+
+.line::before {
+  inset: -0.5em -0.75em;
+}
+
+.work-list a {
+  text-shadow: 0 0 10px var(--bg), 0 0 16px var(--bg);
+}
+
+@media (hover: hover) {
+  #open.hidden-trigger:hover,
+  .submit:hover,
+  .close:hover,
+  .work-list a:hover {
+    color: var(--text-hover);
+  }
+}
+
+@media (max-width: 768px) {
+  #open.hidden-trigger {
+    position: relative;
+  }
+
+  #open.hidden-trigger::after,
+  .submit::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, var(--tap-min));
+    height: var(--tap-min);
+    transform: translate(-50%, -50%);
+  }
+
+  .submit {
+    position: relative;
   }
 }
