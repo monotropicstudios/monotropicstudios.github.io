@@ -43,7 +43,14 @@
   --tracking-heading: 0.24em;
   --tracking-mark: 0.34em;
   --tracking-wordmark: 0.42em;
-  --measure: 68ch;
+  --measure: 54ch;
+  --text-reading: 1rem;
+  --text-reading-lg: 1.125rem;
+  --leading-reading: 1.6;
+  --text-lead: 1.125rem;
+  --text-lead-lg: 1.375rem;
+  --text-section: 1.35rem;
+  --text-section-lg: 1.75rem;
 
   /* spacing, 4px base */
   --space-1: 4px;

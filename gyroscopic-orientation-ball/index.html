@@ -23,22 +23,24 @@
     <meta name="twitter:image" content="https://monotropicstudios.com/gyroscopic-orientation-ball/og-v2.jpg" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/monoqube/geist-latin-300.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/monoqube/styles.css?v=5" />
+    <link rel="stylesheet" href="/monoqube/styles.css?v=6" />
     <style>
-      .hero { width: min(100%, 42rem); min-height: 0; justify-content: flex-start; padding-top: max(4rem, calc(env(safe-area-inset-top) + 2.5rem)); padding-bottom: 0; }
+      .hero { width: min(100%, calc(var(--measure) + 2 * var(--page-gutter))); min-height: 0; justify-content: flex-start; padding-top: max(4rem, calc(env(safe-area-inset-top) + 2.5rem)); padding-bottom: 0; }
       .mark { font-size: clamp(1.05rem, 4.2vw, 1.6rem); }
       @media (min-width: 480px) { .mark { white-space: nowrap; } }
       .headline { margin: var(--space-6) 0 0; font-weight: var(--weight-light); font-size: clamp(1.9rem, 6.4vw, 3rem); line-height: var(--leading-tight); letter-spacing: -0.01em; text-align: center; text-wrap: balance; color: var(--text-primary); }
-      .hero .lede { margin-top: var(--space-5); max-width: min(34rem, var(--measure)); margin-inline: auto; text-wrap: balance; }
-      .hero .kind { margin: var(--space-4) 0 0; text-align: center; font-size: var(--text-xs); letter-spacing: 0.28em; text-indent: 0.28em; text-transform: uppercase; color: var(--text-muted); }
+      .hero .lede { margin-top: var(--space-5); max-width: var(--measure); margin-inline: auto; text-align: center; text-wrap: balance; }
+      .hero .kind,
+      .hero .studio { display: block; width: 100%; margin-inline: auto; text-align: center; letter-spacing: var(--tracking-label); text-indent: var(--tracking-label); text-transform: uppercase; }
+      .hero .kind { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--text-muted); }
       figure { margin: 0; }
       figure img { display: block; width: 100%; height: auto; }
-      .hero-figure { margin: 3rem auto 0; }
-      .cutaway { margin: 1.4rem 0 1.1rem; }
+      .hero-figure { margin: var(--space-12) auto 0; }
+      .cutaway { margin: var(--space-12) 0; }
       figcaption { margin-top: var(--space-2); text-align: center; font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); }
       .scenes .scene { padding: var(--space-4) 0; border-top: 1px solid var(--border-divider); }
       .scenes .scene:last-child { border-bottom: 1px solid var(--border-divider); }
-      .scenes h3 { margin: 0 0 var(--space-2); font: inherit; font-weight: var(--weight-regular); color: var(--text-primary); }
+      .scenes h3 { margin: var(--space-6) 0 var(--space-3); font-weight: var(--weight-regular); font-size: var(--text-lead); line-height: var(--leading-heading); color: var(--text-primary); }
       .scenes p { margin: 0; color: var(--text-secondary); }
       .cues .fact dt { padding-top: 0.1rem; }
       a.src { text-decoration: underline; text-underline-offset: 0.18em; }
@@ -73,7 +75,8 @@
     <header class="hero">
       <h1 class="mark">GYROSCOPIC ORIENTATION BALL</h1>
       <p class="headline">Direction you can feel in your hand.</p>
-      <p class="lede">A handheld ball with a weighted mass inside. The mass shifts and presses against your palm in the direction to go. No sound, no screen, no code to learn.</p>
+      <p class="lede lead">A handheld ball with a weighted mass inside.</p>
+      <p class="lede">The mass shifts and presses against your palm in the direction to go. No sound, no screen, no code to learn.</p>
       <p class="kind">Magnetic haptic navigation interface</p>
       <a class="studio" href="https://monotropicstudios.com/">A Monotropic Studios invention</a>
       <figure class="hero-figure">
@@ -84,14 +87,32 @@
     <main class="sheet">
       <section aria-labelledby="problem">
         <h2 id="problem">The problem</h2>
-        <p>Navigation usually talks to the eyes or the ears. A map needs a glance. A spoken direction needs a quiet moment and an ear that is free. In many places neither is available. A blind traveler crossing a street needs to hear the traffic. A firefighter in smoke cannot see a screen. A worker beside loud machinery cannot hear an alert.</p>
-        <p>The hands are still there. The Gyroscopic Orientation Ball puts direction in the palm, on a channel that does not compete with sight or hearing.</p>
+        <p class="lead">Navigation usually talks to the eyes or the ears.</p>
+        <ul class="rows">
+          <li>A map needs a glance.</li>
+          <li>A spoken direction needs a quiet moment and an ear that is free.</li>
+          <li>In many places neither is available.</li>
+        </ul>
+        <ul class="rows">
+          <li>A blind traveler crossing a street needs to hear the traffic.</li>
+          <li>A firefighter in smoke cannot see a screen.</li>
+          <li>A worker beside loud machinery cannot hear an alert.</li>
+        </ul>
+        <p>The hands are still there.</p>
+        <p>The Gyroscopic Orientation Ball puts direction in the palm, on a channel that does not compete with sight or hearing.</p>
       </section>
 
       <section aria-labelledby="works">
         <h2 id="works">How it works</h2>
-        <p>A sealed chamber holds a weighted metal ball, surrounded by a ring of magnet arrays. Each array can be switched on to act as a temporary electromagnet, pulling the ball toward its side. When one side is switched on, the ball leans that way and presses against that part of the palm. When the arrays are balanced, the ball returns to the center. The center is the neutral signal: keep going, or nothing to report.</p>
-        <p>The signal comes from outside the ball. A phone, a cane, a mapping service or another device works out where the user is and where they should go, then tells the ball which way to lean.</p>
+        <p class="lead">A sealed chamber holds a weighted metal ball, surrounded by a ring of magnet arrays.</p>
+        <p>Each array can be switched on to act as a temporary electromagnet, pulling the ball toward its side.</p>
+        <ul class="rows">
+          <li>When one side is switched on, the ball leans that way and presses against that part of the palm.</li>
+          <li>When the arrays are balanced, the ball returns to the center.</li>
+        </ul>
+        <p>The center is the neutral signal: keep going, or nothing to report.</p>
+        <p>The signal comes from outside the ball.</p>
+        <p>A phone, a cane, a mapping service or another device works out where the user is and where they should go, then tells the ball which way to lean.</p>
         <figure class="cutaway">
           <img src="cutaway.jpg" width="1280" height="720" loading="lazy" alt="Cutaway of the Gyroscopic Orientation Ball: the polished steel ball at the center, surrounded by a ring of copper magnet coils inside the dark outer shell" />
         </figure>
@@ -106,9 +127,16 @@
 
       <section aria-labelledby="pull">
         <h2 id="pull">Why a shifting weight reads as a pull</h2>
-        <p>Most haptic navigation buzzes. A vibration motor tells the skin that something is happening, and the user has to learn which buzz, or which spot on a belt or wrist, means which direction.</p>
-        <p>A weight that moves is different. The hand feels where the mass has gone and how hard it presses. Researchers studying asymmetric vibration have shown that people read certain touch signals as a force pulling them in one direction, and that this pulling feeling has been used for pedestrian navigation. That work uses an illusion created by vibration. The Gyroscopic Orientation Ball uses a real mass that really moves, so the direction arrives as pressure in that direction.</p>
-        <p>The idea is that nothing has to be decoded. Left pressure means left. The question the prototype has to answer is how clearly real users read each cue, and that has not been tested yet.</p>
+        <p class="lead">Most haptic navigation buzzes.</p>
+        <p>A vibration motor tells the skin that something is happening, and the user has to learn which buzz, or which spot on a belt or wrist, means which direction.</p>
+        <p>A weight that moves is different.</p>
+        <p>The hand feels where the mass has gone and how hard it presses.</p>
+        <p>Researchers studying asymmetric vibration have shown that people read certain touch signals as a force pulling them in one direction, and that this pulling feeling has been used for pedestrian navigation.</p>
+        <p>That work uses an illusion created by vibration.</p>
+        <p>The Gyroscopic Orientation Ball uses a real mass that really moves, so the direction arrives as pressure in that direction.</p>
+        <p>The idea is that nothing has to be decoded.</p>
+        <p>Left pressure means left.</p>
+        <p>The question the prototype has to answer is how clearly real users read each cue, and that has not been tested yet.</p>
       </section>
 
       <section aria-labelledby="scenes">
@@ -116,15 +144,20 @@
         <div class="scenes">
           <div class="scene">
             <h3>A blind traveler at a complex intersection</h3>
-            <p>The walk signal starts, and the traveler needs both ears for traffic, turning cars and the sound of the parallel street. In a survey of 163 legally blind pedestrians by the American Council of the Blind, 79% said they sometimes had difficulty figuring out where the destination corner was, and 75% said they veered when there was no parallel traffic to follow. A ball in the free hand could hold the heading as steady pressure, and shift its lean when the route turns, without adding a sound to listen to.</p>
+            <p class="lead">The walk signal starts, and the traveler needs both ears for traffic, turning cars and the sound of the parallel street.</p>
+            <p>In a survey of 163 legally blind pedestrians by the American Council of the Blind, 79% said they sometimes had difficulty figuring out where the destination corner was, and 75% said they veered when there was no parallel traffic to follow.</p>
+            <p>A ball in the free hand could hold the heading as steady pressure, and shift its lean when the route turns, without adding a sound to listen to.</p>
           </div>
           <div class="scene">
             <h3>A firefighter in smoke</h3>
-            <p>Visibility is gone, the radio is full, and one hand may be on a hose or a tool. A direction cue on the other hand does not depend on seeing or hearing. A lean toward the exit route, or a hazard alert, could arrive as pressure while the firefighter keeps moving.</p>
+            <p class="lead">Visibility is gone, the radio is full, and one hand may be on a hose or a tool.</p>
+            <p>A direction cue on the other hand does not depend on seeing or hearing.</p>
+            <p>A lean toward the exit route, or a hazard alert, could arrive as pressure while the firefighter keeps moving.</p>
           </div>
           <div class="scene">
             <h3>An operator on a loud plant floor</h3>
-            <p>Machines drown out alarms, and the operator's eyes are on the equipment. A ball held in the hand or set into a control grip could lean toward a machine that needs attention, or press backward to flag something behind the operator, with no screen to check and no alarm to pick out of the noise.</p>
+            <p class="lead">Machines drown out alarms, and the operator's eyes are on the equipment.</p>
+            <p>A ball held in the hand or set into a control grip could lean toward a machine that needs attention, or press backward to flag something behind the operator, with no screen to check and no alarm to pick out of the noise.</p>
           </div>
         </div>
         <p class="note" style="margin-top:1rem">These are intended uses, not test results.</p>
@@ -132,7 +165,11 @@
 
       <section aria-labelledby="fits">
         <h2 id="fits">Where it fits</h2>
-        <p>It is hardware agnostic. It can take directions from phones, canes, wearables, vehicles, drones and mapping platforms. It can be held in the hand, paired with a phone app, or built into a cane grip.</p>
+        <p class="lead">It is hardware agnostic.</p>
+        <ul class="rows">
+          <li>It can take directions from phones, canes, wearables, vehicles, drones and mapping platforms.</li>
+          <li>It can be held in the hand, paired with a phone app, or built into a cane grip.</li>
+        </ul>
         <p>Beyond navigation for blind and low vision users, the same cue can serve field and emergency response, loud workplaces, and operators guiding robots, drones or other remote machines.</p>
       </section>
 
@@ -147,8 +184,14 @@
 
       <section aria-labelledby="seeking">
         <h2 id="seeking">What we are looking for</h2>
-        <p>A prototype partner who can build the first working units. Orientation and mobility instructors and researchers who want to judge the cues with the people who would use them. Companies that make navigation aids, mobility tools or operator controls and want to license the design.</p>
-        <p>Original IP from Monotropic Studios. Write in the form below. We answer in writing.</p>
+        <p class="lead">A prototype partner who can build the first working units.</p>
+        <ul class="rows">
+          <li>Orientation and mobility instructors and researchers who want to judge the cues with the people who would use them.</li>
+          <li>Companies that make navigation aids, mobility tools or operator controls and want to license the design.</li>
+        </ul>
+        <p>Original IP from Monotropic Studios.</p>
+        <p>Write in the form below.</p>
+        <p>We answer in writing.</p>
       </section>
 
       <section aria-labelledby="sources">
@@ -167,8 +210,8 @@
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="box" />
           <p class="honey" aria-hidden="true"><label for="company">Company</label><input id="company" type="text" name="_honey" tabindex="-1" autocomplete="off" /></p>
-          <label for="details">INQUIRY?</label>
-          <textarea id="details" name="details" rows="6" maxlength="2000" required autocomplete="off" autocapitalize="characters"></textarea>
+          <label id="details-label" for="details">INQUIRY?</label>
+          <textarea id="details" name="details" rows="6" maxlength="2000" required autocomplete="off" autocapitalize="characters" aria-labelledby="details-label"></textarea>
           <button class="submit" id="submit" type="submit">SUBMIT</button>
         </form>
         <p id="status" class="status" role="status" hidden></p>
