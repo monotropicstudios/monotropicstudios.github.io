@@ -177,7 +177,6 @@ body.category .tiles a {
   letter-spacing: 0.06em;
   text-align: center;
 }
-body.category .tiles a:hover,
 body.category .tiles a:focus-visible {
   color: var(--text-hover);
   border-color: var(--border-strong);
@@ -215,6 +214,7 @@ body.category ul.tiles.tiles-rich img {
   object-fit: contain;
   object-position: center;
   flex: 0 0 auto;
+  align-self: center;
   background: var(--surface-image);
   border: 1px solid var(--border-divider);
   border-radius: var(--radius-0);
@@ -233,7 +233,6 @@ body.category ul.tiles.tiles-rich .tile-copy {
   line-height: 1.45;
   letter-spacing: 0;
 }
-body.category ul.tiles.tiles-rich a:hover .tile-copy,
 body.category ul.tiles.tiles-rich a:focus-visible .tile-copy {
   color: var(--text-primary);
 }
@@ -629,9 +628,17 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
     color: var(--text-hover);
   }
 
+  body.category .tiles a:hover {
+    color: var(--text-hover);
+    border-color: var(--border-strong);
+  }
+
+  body.category ul.tiles.tiles-rich a:hover .tile-copy {
+    color: var(--text-primary);
+  }
+
   .links a:hover,
   .chapters button:hover,
-  body.category .tiles a:hover,
   body.book .license:hover {
     border-color: var(--border-strong);
   }
@@ -677,16 +684,6 @@ body.book h1,
 body.book .author {
   position: relative;
   z-index: 1;
-}
-
-@media (max-width: 480px) {
-  body.category ul.tiles.tiles-rich a {
-    align-items: flex-start;
-  }
-
-  body.category ul.tiles.tiles-rich img {
-    margin-top: 2px;
-  }
 }
 
 @media (max-width: 768px) {
