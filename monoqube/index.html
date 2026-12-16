@@ -24,7 +24,7 @@
     <meta name="twitter:image:alt" content="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="geist-latin-300.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="styles.css?v=8" />
     <link rel="preload" href="product.jpg" as="image" />
     <style>
       .hero,
@@ -38,6 +38,11 @@
         align-items: stretch;
         padding-top: max(1.15rem, calc(env(safe-area-inset-top) + 0.45rem));
         padding-bottom: 0;
+      }
+      @media (max-width: 639px) {
+        .hero {
+          padding-top: max(3.4rem, calc(env(safe-area-inset-top) + 3rem));
+        }
       }
       .sheet h2,
       .hero p,
@@ -389,8 +394,9 @@
     </script>
   </head>
   <body>
+    <a class="back" href="/inventions/"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8 H3 M3 8 L7 4 M3 8 L7 12" /></svg> Inventions</a>
     <header class="hero">
-      <h1 class="mark">MONOQUBE</h1>
+      <h1 class="mark"><a href="/">MONOQUBE</a></h1>
       <div class="qube-slot">
         <canvas id="cube" aria-hidden="true"></canvas>
       </div>

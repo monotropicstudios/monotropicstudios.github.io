@@ -29,10 +29,15 @@
     <meta name="twitter:image:alt" content="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="../geist-latin-300.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../styles.css?v=6" />
+    <link rel="stylesheet" href="../styles.css?v=8" />
     <style>
       .demo {
         padding-top: max(1.75rem, env(safe-area-inset-top));
+      }
+      @media (max-width: 639px) {
+        .demo {
+          padding-top: max(3.75rem, calc(env(safe-area-inset-top) + 3.25rem));
+        }
       }
       .demo .mark {
         margin: 0;
@@ -50,8 +55,9 @@
     </style>
   </head>
   <body>
+    <a class="back" href="/monoqube/"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8 H3 M3 8 L7 4 M3 8 L7 12" /></svg> MonoQube</a>
     <main class="sheet demo">
-      <h1 class="mark"><a href="/monoqube/">MONOQUBE</a></h1>
+      <h1 class="mark"><a href="/">MONOQUBE</a></h1>
       <section aria-labelledby="works">
         <h2 id="works">How MonoQube works</h2>
         <p class="lead">A two minute walkthrough.</p>
