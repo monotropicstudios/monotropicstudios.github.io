@@ -916,24 +916,6 @@ body.is-sent[data-view="inquiry"] .works {
   }
 }
 
-/* Soft plates so the line field stays visible around the words. */
-.word::before,
-.line::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, var(--surface-scrim) 0%, var(--surface-scrim) 68%, transparent 100%);
-}
-
-.word::before {
-  inset: -0.22em -0.16em;
-}
-
-.line::before {
-  inset: -0.5em -0.75em;
-}
-
 .work-list a {
   text-shadow: 0 0 10px var(--bg), 0 0 16px var(--bg);
 }

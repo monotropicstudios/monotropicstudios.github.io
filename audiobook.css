@@ -710,29 +710,8 @@ audio[controls] { width: 100%; }
 .message { color: var(--text-muted); font-size: var(--text-sm); text-align: center; }
 .message:empty { display: none; }
 
-/* The book column sits on a soft black plate. Lines stay in the gutters. */
-body.book main {
-  background: linear-gradient(
-    to right,
-    transparent 0,
-    var(--surface-scrim) 14px,
-    var(--surface-scrim) calc(100% - 14px),
-    transparent 100%
-  );
-}
-
-body.category .home,
-body.category h1,
-body.category .author,
-body.category .bio,
-body.category .also {
-  position: relative;
-  z-index: 1;
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
-  background: var(--surface-scrim);
-  box-shadow: 0 0 18px 10px var(--surface-scrim);
+body.category ul.tiles.tiles-rich a:not(.product) {
+  background: transparent;
 }
 
 body.book .home,
