@@ -54,15 +54,71 @@
         height: var(--tap-min);
         transform: translate(-50%, -50%);
       }
+      .stage {
+        position: relative;
+        margin: var(--space-6) 0 var(--space-5);
+      }
       .reel {
         display: block;
         width: 100%;
         height: auto;
         aspect-ratio: 16 / 9;
-        margin: var(--space-6) 0 var(--space-5);
+        margin: 0;
         background: var(--bg);
         border: 1px solid var(--border-divider);
         box-shadow: none;
+      }
+      .play {
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        top: 50%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-3);
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--text-primary);
+        font: inherit;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+      }
+      .play[hidden] {
+        display: none;
+      }
+      .play-face {
+        display: grid;
+        place-items: center;
+        width: 72px;
+        height: 72px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 50%;
+      }
+      .play-face svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+        margin-left: 3px;
+      }
+      .play-face path {
+        fill: currentColor;
+      }
+      .play-time {
+        font-size: var(--text-xs);
+        font-weight: var(--weight-light);
+        letter-spacing: var(--tracking-label);
+        line-height: 1;
+        text-transform: uppercase;
+      }
+      .play:focus {
+        outline: none;
+      }
+      .play:focus-visible {
+        outline: var(--focus-width) solid var(--focus-ring);
+        outline-offset: var(--focus-offset);
       }
       .reel-line {
         max-width: var(--measure);
@@ -74,7 +130,7 @@
         line-height: var(--leading-body);
       }
       .reel-next {
-        margin: var(--space-3) 0 0;
+        margin: var(--space-4) 0 0;
         text-align: center;
       }
       .reel-next a {
@@ -82,22 +138,38 @@
         align-items: center;
         justify-content: center;
         min-height: var(--tap-min);
-        min-width: var(--tap-min);
-        padding: 0 var(--space-3);
+        padding: 0 var(--space-2);
         color: var(--text-primary);
         font-weight: var(--weight-light);
-        font-size: var(--text-xs);
+        font-size: var(--text-reading);
         letter-spacing: var(--tracking-label);
-        text-decoration: none;
-        text-transform: uppercase;
+        line-height: var(--leading-body);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
       }
       @media (hover: hover) {
+        .play:hover {
+          color: var(--text-hover);
+        }
+        .play:hover .play-face {
+          border-color: var(--border-strong);
+        }
         .reel-next a:hover {
           color: var(--text-hover);
         }
       }
       @media (min-width: 768px) {
-        .reel-line {
+        .play-face {
+          width: 88px;
+          height: 88px;
+        }
+        .play-face svg {
+          width: 26px;
+          height: 26px;
+        }
+        .reel-line,
+        .reel-next a {
           font-size: var(--text-reading-lg);
           font-weight: var(--weight-regular);
           line-height: var(--leading-reading);
@@ -127,11 +199,31 @@
     <a class="back" href="/monoqube/"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8 H3 M3 8 L7 4 M3 8 L7 12" /></svg> MonoQube</a>
     <main class="demo">
       <h1 class="mark"><a href="/">MONOQUBE</a></h1>
-      <video class="reel" controls playsinline preload="metadata" poster="poster.jpg?v=2" width="1920" height="1080" aria-labelledby="reel-line">
-        <source src="demo.mp4" type="video/mp4" />
-      </video>
-      <p id="reel-line" class="reel-line">It meters and signs every watt each one draws.</p>
-      <p class="reel-next"><a href="/monoqube/#ask">Licensing</a></p>
+      <div class="stage">
+        <video class="reel" controls playsinline preload="metadata" poster="poster.jpg?v=2" width="1920" height="1080" aria-labelledby="reel-line">
+          <source src="demo.mp4" type="video/mp4" />
+        </video>
+        <button class="play" type="button" hidden aria-label="Play video">
+          <span class="play-face" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5 L19 12 L9 18.5 Z" /></svg></span>
+          <span class="play-time" aria-hidden="true">2:15</span>
+        </button>
+      </div>
+      <p id="reel-line" class="reel-line">The first electrical control plane for compute.</p>
+      <p class="reel-next"><a href="/monoqube/#ask">Licensing inquiry</a></p>
+      <script>
+        (function () {
+          var video = document.querySelector(".reel");
+          var button = document.querySelector(".play");
+          if (!video || !button) return;
+          video.removeAttribute("controls");
+          button.hidden = false;
+          button.addEventListener("click", function () {
+            button.hidden = true;
+            video.setAttribute("controls", "");
+            video.play();
+          });
+        })();
+      </script>
     </main>
   </body>
 </html>
