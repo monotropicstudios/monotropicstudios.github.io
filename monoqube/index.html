@@ -394,10 +394,7 @@
       <div class="qube-slot">
         <canvas id="cube" aria-hidden="true"></canvas>
       </div>
-      <p class="lead">MonoQube is the first electrical control plane for compute, and every watt passes through it before compute runs.</p>
-      <p>It decides whether a machine gets power and signs a record of every watt it draws.</p>
-      <p>The work itself is never read.</p>
-      <p>It is <a href="https://monotropicstudios.com/">a Monotropic Studios invention</a>, and the patent is pending.</p>
+      <p class="lead">MonoQube is the first electrical control plane for compute, and every watt passes through it before compute runs. Equipment makers license the design, and operators pay per GPU hour. It is a Monotropic Studios invention, and the patent is pending.</p>
       <figure class="hero-figure">
         <img src="product.jpg" width="1200" height="630" alt="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." fetchpriority="high" />
       </figure>
@@ -407,11 +404,7 @@
     <main class="sheet">
       <section aria-labelledby="works">
         <h2 id="works">How it works</h2>
-        <p class="lead">It sits in the power path to each machine and checks the machine's identity and authorization before it gates power.</p>
-        <ul class="rows">
-          <li>It signs a tamper-evident record of who was powered, when, and how much.</li>
-          <li>It never reads the workload.</li>
-        </ul>
+        <p>It sits in the power path to each machine and checks the machine's identity and authorization before it gates power. It signs a tamper-evident record of who was powered, when, and how much, but it never reads the workload. Signed checkpoints let anyone with the public key verify the full history.</p>
         <figure class="path">
           <div class="path-line">
             <div class="path-node">
@@ -438,49 +431,8 @@
         </figure>
       </section>
 
-      <section aria-labelledby="pays">
-        <h2 id="pays">Who pays</h2>
-        <p class="lead">Equipment makers license the design.</p>
-        <ul class="rows">
-          <li>Operators pay per GPU hour.</li>
-          <li>Licensing questions go in the form at the bottom of this page.</li>
-        </ul>
-      </section>
-
       <section aria-labelledby="measured">
         <h2 id="measured">What has been measured</h2>
-        <p class="lead">This is a software reference prototype on a server, with a simulated sensor.</p>
-        <p>It is not the hardware build.</p>
-        <p>We built a working software reference prototype of the MonoQube runtime metering and attestation layer and tested it.</p>
-        <p>Every number here was measured on November 22, 2026, or comes from a public source linked below.</p>
-        <p>The meter never touches the workload.</p>
-        <ul class="rows">
-          <li>In a 62 second metered run, 0 bytes of the payload's data showed up in the operating record.</li>
-          <li>We planted a secret in the workload's data and scanned the record for it.</li>
-          <li>It never appeared.</li>
-        </ul>
-        <p>The record can't be quietly changed.</p>
-        <p>We attacked it 10,000 times across ten methods: editing values, deleting, inserting, reordering, replaying, backdating, and forging signatures, including an attacker who rebuilds the whole hash chain.</p>
-        <ul class="rows">
-          <li>All 10,000 were caught.</li>
-          <li>Clean records raised 0 false alarms in 200 checks.</li>
-          <li>Rolling the record back to an earlier checkpoint is caught every time the auditor keeps the last checkpoint it received, which is how the system is meant to run.</li>
-        </ul>
-        <p>It costs the workload almost nothing.</p>
-        <ul class="rows">
-          <li>With the meter on its own core, the workload ran 1.2% slower at the median.</li>
-          <li>With the meter forced onto the same core, it ran 4.6% slower.</li>
-          <li>The meter used about 6% of one core while sampling 1,000 times a second and signing once a second.</li>
-        </ul>
-        <p>Signing keeps up with the meter.</p>
-        <ul class="rows">
-          <li>Each record is signed in 31 microseconds and verified in 86 microseconds (median).</li>
-          <li>One core writes 220,000 records a second and checks 230,000 a second.</li>
-        </ul>
-        <p>The math is right.</p>
-        <p>Against exact ground truth, metered energy was off by 0.002% on average across 200 one-minute sessions with a modeled 0.5% sensor.</p>
-        <p>With calibration error added, error stayed under 0.62% in every session.</p>
-        <p>Those energy figures show the metering math, not a physical sensor.</p>
         <table>
           <caption>Measured on the software reference prototype, November 22, 2026. Simulated sensor. Not the hardware build.</caption>
           <tbody>
@@ -494,50 +446,22 @@
             <tr><th scope="row">Energy error vs ground truth (mean, modeled 0.5% sensor)</th><td>0.002%</td></tr>
           </tbody>
         </table>
-      </section>
-
-      <section aria-labelledby="auditors">
-        <h2 id="auditors">What auditors get</h2>
-        <p class="lead">Auditors get a plain JSON operating record.</p>
-        <p>Each entry carries the pod, a sequence number, the bay, the device identity read from its tag, the authorization state, the power gate state, measured energy and peak power for the window, and a link to the entry before it.</p>
-        <p>Signed checkpoints let anyone with the public key verify the full history without trusting the pod's storage or the hosted machine.</p>
-        <pre>{&quot;pod&quot;:&quot;POD-REF-1&quot;,&quot;seq&quot;:1,&quot;type&quot;:&quot;meter&quot;,&quot;bay&quot;:1,&quot;device&quot;:&quot;DEV-A&quot;,&quot;energy_mj&quot;:174705,&quot;peak_mw&quot;:403748,&quot;n&quot;:1001,&quot;prev&quot;:&quot;e839...d902&quot;,&quot;hash&quot;:&quot;3a32...3f96&quot;}
-{&quot;pod&quot;:&quot;POD-REF-1&quot;,&quot;seq&quot;:2,&quot;type&quot;:&quot;checkpoint&quot;,&quot;count&quot;:2,&quot;hash&quot;:&quot;fb20...5f5c&quot;,&quot;sig&quot;:&quot;adb2...df07&quot;}</pre>
-      </section>
-
-      <section aria-labelledby="tested">
-        <h2 id="tested">How we tested</h2>
-        <p class="lead">The prototype runs the controller logic as a separate process from the workload, reads device identity from a tag reader the device can't write to, gates power on an authorization record the device can't change, and signs the record with Ed25519.</p>
-        <p>The workload was SHA-256 and SHA3-256 over 32 MB, pinned to one core, timed over 78 runs per condition.</p>
-        <p>Tamper tests ran 1,000 attempts per attack type.</p>
-        <p>Accuracy compared metered energy to the exact integral of a known load.</p>
-        <p>This is a software reference prototype, not the hardware build, and the sensor in the accuracy test is modeled.</p>
-        <p>Physical sensor accuracy will be measured on the first hardware build.</p>
-        <p>The code and raw results reproduce in about six minutes.</p>
+        <p>We attacked it 10,000 times across ten methods, including an attacker who rebuilds the whole hash chain, and all 10,000 were caught. With calibration error added, error stayed under 0.62% in every session. The record is signed with Ed25519, and the code and raw results reproduce in about six minutes.</p>
       </section>
 
       <section aria-labelledby="market">
         <h2 id="market">The market</h2>
-        <ul class="sources">
-          <li>U.S. data centers used 176 TWh in 2023, 4.4% of all U.S. electricity, and are projected to reach 325 to 580 TWh by 2028, 6.7% to 12% of the total. Lawrence Berkeley National Laboratory, 2024 United States Data Center Energy Usage Report, December 2024.&nbsp;<a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report.pdf">Report</a></li>
-          <li>The global modular data center market was $29.04 billion in 2024 and is forecast to reach $75.77 billion by 2030 (17.4% CAGR). Grand View Research.&nbsp;<a href="https://www.grandviewresearch.com/industry-analysis/modular-data-center-market-report">Report</a></li>
-          <li>There are 6,100 hospitals in the United States. American Hospital Association, Fast Facts on U.S. Hospitals 2026.&nbsp;<a href="https://www.aha.org/statistics/fast-facts-us-hospitals">Fast facts</a></li>
-          <li>326 U.S. universities hold R1 or R2 research status (187 R1, 139 R2). Carnegie Classifications, 2025 Research Activity Designations.&nbsp;<a href="https://carnegieclassifications.acenet.edu/news/carnegie-classifications-release-2025-research-activity-designations-debut-updated-methodology/">Designations</a></li>
-        </ul>
+        <p>U.S. data centers used 176 TWh in 2023, 4.4% of all U.S. electricity, and are projected to reach 325 to 580 TWh by 2028, 6.7% to 12% of the total. Lawrence Berkeley National Laboratory, 2024. <a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report.pdf">Report</a></p>
       </section>
 
       <section aria-labelledby="live">
         <h2 id="live">Live</h2>
-        <p class="lead">MonoQube follows the building department path for electrical equipment.</p>
-        <p>The unit is permitted, delivered, and electrified, and it passes final electrical inspection.</p>
-        <p>It then goes live in service.</p>
+        <p>MonoQube follows the building department path for electrical equipment. The unit is permitted, delivered, and electrified, and it passes final electrical inspection. It then goes live in service.</p>
       </section>
 
       <section aria-labelledby="cert">
         <h2 id="cert">Certification status</h2>
-        <p class="lead">It is not yet listed.</p>
-        <p>A certification program is planned with a Nationally Recognized Testing Laboratory for safety, FCC Class A emissions, and cybersecurity, and signing uses a FIPS 140-3 validated security module.</p>
-        <p>Target dates are set from first build.</p>
+        <p>It is not yet listed, and a certification program is planned with a Nationally Recognized Testing Laboratory for safety, FCC Class A emissions, and cybersecurity, with target dates set from first build.</p>
       </section>
 
       <section class="inquiry" aria-labelledby="ask">
