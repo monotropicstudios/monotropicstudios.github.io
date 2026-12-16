@@ -2,8 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
     <title>Redirecting</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/audiobook.css?v=5" />
     <script>
       (function () {
         var path = location.pathname;
@@ -21,7 +26,13 @@
       })();
     </script>
   </head>
-  <body>
-    <p><a id="go" href="/">Home</a></p>
+  <body class="category">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <main>
+      <ul class="tiles">
+        <li><a id="go" href="/">Home</a></li>
+      </ul>
+    </main>
+    <script src="/field.js?v=18"></script>
   </body>
 </html>

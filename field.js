@@ -28,6 +28,8 @@
     started: performance.now(),
   };
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
   }
@@ -149,8 +151,8 @@
   }
 
   function pairCount(width) {
-    if (width < 520) return 16;
-    if (width < 960) return 22;
+    if (width < 480) return 16;
+    if (width < 1024) return 22;
     return 30;
   }
 
@@ -197,6 +199,7 @@
     const width = state.w;
     const height = state.h;
     if (width < 2 || height < 2) return;
+    if (reducedMotion) now = state.started + 12000;
 
     const dpr = state.dpr;
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -218,7 +221,8 @@
     const regions = masks();
     const quiet = inquiryRegions();
     const pairs = pairCount(width);
-    const dissolveReach = Math.max(84, width * 0.15);
+    const dissolveReach = Math.max(128, width * 0.24);
+    const peak = 0.74;
     const step = width < 700 ? 8 : 6;
     const pulse = 0.5 + 0.5 * Math.sin(now * 0.00055);
 
@@ -274,9 +278,9 @@
               contentCalm(x, drawY, quiet)
             );
             const alpha = (base * along * keep * pulseLift + mag.glow * keep) * dissolve * quieten;
-            const capped = Math.min(alpha, 0.86);
+            const capped = Math.min(alpha, peak);
             if (capped > 0.012) {
-              const index = Math.min(bucketCount - 1, Math.floor((capped / 0.86) * bucketCount));
+              const index = Math.min(bucketCount - 1, Math.floor((capped / peak) * bucketCount));
               buckets[index].push(prevX, prevDrawY, x, drawY);
             }
           }
@@ -292,7 +296,7 @@
     for (let b = 0; b < bucketCount; b++) {
       const bucket = buckets[b];
       if (!bucket.length) continue;
-      const alpha = ((b + 0.5) / bucketCount) * 0.86;
+      const alpha = ((b + 0.5) / bucketCount) * peak;
       context.strokeStyle = "rgba(255, 255, 255, " + alpha.toFixed(3) + ")";
       context.beginPath();
       for (let p = 0; p < bucket.length; p += 4) {
@@ -303,7 +307,7 @@
     }
 
     const wantStrength =
-      state.hasPointer && !state.isTouch && document.body.dataset.view !== "inquiry" ? 1 : 0;
+      !reducedMotion && state.hasPointer && !state.isTouch && document.body.dataset.view !== "inquiry" ? 1 : 0;
     state.pointerStrength += (wantStrength - state.pointerStrength) * 0.08;
     if (state.hasPointer && !state.isTouch) {
       state.spx += (state.px - state.spx) * 0.11;
@@ -315,13 +319,13 @@
 
   function frame(now) {
     draw(now);
-    if (!document.hidden) state.raf = window.requestAnimationFrame(frame);
+    if (!reducedMotion && !document.hidden) state.raf = window.requestAnimationFrame(frame);
   }
 
   function start() {
     window.cancelAnimationFrame(state.raf);
     state.raf = 0;
-    if (document.hidden) {
+    if (reducedMotion || document.hidden) {
       draw(performance.now());
       return;
     }
