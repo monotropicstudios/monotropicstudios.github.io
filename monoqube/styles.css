@@ -310,18 +310,16 @@ p {
 
 .rows {
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
   margin: 0 0 var(--space-5);
   padding: 0;
 }
 
 .rows li {
   margin: 0;
-  padding: var(--space-3) 0;
-  border-top: 1px solid var(--border-divider);
-}
-
-.rows li:last-child {
-  border-bottom: 1px solid var(--border-divider);
+  padding: 0;
 }
 
 .hero-figure,
