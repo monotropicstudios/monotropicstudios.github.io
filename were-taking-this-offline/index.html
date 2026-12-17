@@ -33,6 +33,13 @@
         height: 100%;
         pointer-events: none;
       }
+      /* Trailing letter-spacing is trimmed, so the shared extra left pad shifts the mark right. */
+      a.back {
+        padding-left: 8px;
+      }
+      .compound {
+        white-space: nowrap;
+      }
       body::before {
         content: "";
         position: fixed;
@@ -45,58 +52,69 @@
         background: linear-gradient(to bottom, #000 0 2.85rem, transparent 5.35rem);
       }
       main {
+        --prose: 32rem;
         position: relative;
         z-index: 1;
-        width: min(100%, calc(var(--measure) + 2 * var(--page-gutter)));
+        width: min(100%, calc(var(--prose) + 2 * var(--page-gutter)));
         margin: 0 auto;
         padding-top: max(5.5rem, calc(env(safe-area-inset-top) + 5.25rem));
         padding-right: max(var(--page-gutter), env(safe-area-inset-right));
-        padding-bottom: max(3rem, calc(env(safe-area-inset-bottom) + 2.5rem));
+        padding-bottom: max(3.5rem, calc(env(safe-area-inset-bottom) + 3rem));
         padding-left: max(var(--page-gutter), env(safe-area-inset-left));
       }
       main h1 {
         margin: 0 auto;
-        max-width: 18em;
+        max-width: 16em;
         text-align: center;
         text-wrap: balance;
         font-weight: var(--weight-light);
         font-size: clamp(1rem, 2.2vw + 0.62rem, 1.28rem);
         letter-spacing: 0.16em;
-        text-indent: 0.16em;
+        text-indent: 0;
         line-height: 1.45;
         text-transform: uppercase;
       }
       main p {
-        margin: var(--space-4) 0 0;
+        margin: var(--space-4) auto 0;
         font-size: var(--text-reading);
         font-weight: var(--weight-light);
         line-height: var(--leading-reading);
         color: var(--text-secondary);
       }
       .frame {
-        margin: var(--space-8) auto 0;
-        max-width: 38rem;
+        margin: var(--space-6) auto 0;
+        max-width: var(--prose);
         text-align: center;
         text-wrap: balance;
         color: var(--text-primary);
       }
       section {
+        max-width: var(--prose);
+        margin-inline: auto;
         padding-top: var(--space-12);
+        text-align: center;
       }
       main h2 {
-        margin: 0;
+        margin: 0 auto;
+        max-width: 18em;
         font: inherit;
         font-weight: var(--weight-regular);
         font-size: var(--text-section);
         letter-spacing: 0.08em;
         line-height: var(--leading-heading);
-        text-align: left;
+        text-align: center;
         text-indent: 0;
         text-transform: uppercase;
+        text-wrap: balance;
         color: var(--text-primary);
       }
       section > h2 + p {
         margin-top: var(--space-4);
+      }
+      section > p:not(.status) {
+        max-width: var(--prose);
+        text-align: center;
+        text-wrap: pretty;
       }
       .inquiry {
         text-align: center;
@@ -106,19 +124,22 @@
         text-align: center;
       }
       .inquiry h2 {
-        text-indent: 0.08em;
+        text-indent: 0;
       }
       .inquiry .note {
-        max-width: 34rem;
+        max-width: 26rem;
+        margin-top: var(--space-4);
         margin-right: auto;
         margin-left: auto;
+        text-align: center;
+        text-wrap: balance;
         color: var(--text-secondary);
         font-size: var(--text-reading);
       }
       .inquiry form {
         position: relative;
-        max-width: 28rem;
-        margin: var(--space-6) auto 0;
+        max-width: 26rem;
+        margin: var(--space-8) auto 0;
       }
       .inquiry label {
         display: flex;
@@ -129,7 +150,7 @@
         color: var(--text-primary);
         font-size: 0.8rem;
         letter-spacing: 0.24em;
-        text-indent: 0.24em;
+        text-indent: 0;
         cursor: pointer;
       }
       .inquiry textarea {
@@ -183,7 +204,7 @@
         color: var(--text-primary);
         font: inherit;
         letter-spacing: 0.24em;
-        text-indent: 0.24em;
+        text-indent: 0;
         cursor: pointer;
       }
       .inquiry .submit:hover,
@@ -223,6 +244,21 @@
         white-space: pre-wrap;
       }
       @media (min-width: 768px) {
+        .frame {
+          margin-top: var(--space-8);
+        }
+        section {
+          padding-top: var(--space-16);
+        }
+        section > h2 + p {
+          margin-top: var(--space-5);
+        }
+        .inquiry .note {
+          margin-top: var(--space-5);
+        }
+        .inquiry form {
+          margin-top: var(--space-10);
+        }
         main h2 {
           font-size: var(--text-section-lg);
         }
@@ -289,26 +325,26 @@
     <canvas id="web" aria-hidden="true"></canvas>
     <main>
       <h1>WE'RE TAKING THIS OFFLINE</h1>
-      <p class="frame">An independent AI infrastructure and off-platform relay for businesses whose lawful operations fall outside the commercial appetite of mainstream technology providers.</p>
+      <p class="frame">An independent AI infrastructure and <span class="compound">off-platform</span> relay for businesses whose lawful operations fall outside the commercial appetite of mainstream technology&nbsp;providers.</p>
 
       <section aria-labelledby="relay">
-        <h2 id="relay">OFF-PLATFORM RELAY</h2>
-        <p>Where conventional platforms decline to accommodate the work, the studio develops an independent route.</p>
+        <h2 id="relay"><span class="compound">OFF-PLATFORM</span> RELAY</h2>
+        <p>Where conventional platforms decline to accommodate the work, the studio develops an&nbsp;independent&nbsp;route.</p>
       </section>
 
       <section aria-labelledby="intake">
         <h2 id="intake">DIRECT INTAKE</h2>
-        <p>Work is scoped privately with the studio. Counsel is engaged where necessary.</p>
+        <p>Work is scoped privately with the studio. <span class="compound">Counsel is engaged where necessary.</span></p>
       </section>
 
       <section aria-labelledby="sovereign">
         <h2 id="sovereign">SOVEREIGN MODEL</h2>
-        <p>Dedicated model deployments, privately hosted or isolated, with independent infrastructure and payment arrangements. The model, the record, and the operation remain with the operator.</p>
+        <p>Dedicated model deployments, privately hosted or isolated, with independent infrastructure and payment arrangements. The model, the record, and the operation remain with the&nbsp;operator.</p>
       </section>
 
       <section class="inquiry" aria-labelledby="ask">
         <h2 id="ask">INQUIRY</h2>
-        <p class="note">Tell us what you're building and where conventional infrastructure falls short.</p>
+        <p class="note">Tell us what you're building and where conventional infrastructure falls&nbsp;short.</p>
         <form id="form" method="post" action="https://formsubmit.co/7588f879162bfd41a033043c56061629" novalidate>
           <input type="hidden" name="_subject" value="We're Taking This Offline inquiry" />
           <input type="hidden" name="source" value="We're Taking This Offline" />
