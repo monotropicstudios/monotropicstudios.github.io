@@ -29,14 +29,14 @@
     <meta name="twitter:image:alt" content="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." />
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="../geist-latin-300.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../styles.css?v=8" />
+    <link rel="stylesheet" href="../styles.css?v=10" />
     <style>
       .demo {
         width: min(1080px, 100%);
         height: auto;
         min-height: 0;
         margin: 0 auto;
-        padding-top: max(1.75rem, env(safe-area-inset-top));
+        padding-top: max(5.5rem, calc(env(safe-area-inset-top) + 5.25rem));
         padding-bottom: var(--space-12);
       }
       .demo .mark {
@@ -193,7 +193,6 @@
       @media (max-width: 639px) {
         .demo {
           width: 100%;
-          padding-top: max(3.75rem, calc(env(safe-area-inset-top) + 3rem));
           padding-right: 0;
           padding-left: 0;
         }
@@ -211,7 +210,7 @@
     </style>
   </head>
   <body>
-    <a class="back" href="/monoqube/"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8 H3 M3 8 L7 4 M3 8 L7 12" /></svg> MonoQube</a>
+    <a class="back" href="/monoqube/">Monotropic<span class="back-note">, back</span></a>
     <main class="demo">
       <h1 class="mark"><a href="/">MONOQUBE</a></h1>
       <div class="reel-frame">
@@ -243,5 +242,6 @@
         })();
       </script>
     </main>
+    <script src="/back.js?v=2"></script>
   </body>
 </html>
