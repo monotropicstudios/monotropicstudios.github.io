@@ -625,7 +625,7 @@ a.back {
   position: fixed;
   z-index: 4;
   left: 50%;
-  top: 50%;
+  top: max(12px, env(safe-area-inset-top));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -646,7 +646,7 @@ a.back {
   text-decoration: none;
   text-transform: none;
   white-space: nowrap;
-  transform: translate3d(-50%, -50%, 0);
+  transform: translate3d(-50%, 0, 0);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
@@ -715,6 +715,10 @@ a.back:hover:active {
 body[data-view="inquiry"] a.back {
   visibility: hidden;
   pointer-events: none;
+}
+body:has(a.back) .hero,
+body:has(a.back) .demo {
+  padding-top: max(5.5rem, calc(env(safe-area-inset-top) + 5.25rem));
 }
 @media (prefers-reduced-motion: reduce) {
   a.back,
