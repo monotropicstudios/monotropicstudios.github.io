@@ -253,6 +253,12 @@ body.category ul.tiles.tiles-rich a.plain .tile-copy {
 }
 body.category ul.tiles.tiles-rich:has(a.product) {
   width: min(100%, 24rem);
+  gap: 32px;
+}
+@media (min-width: 768px) {
+  body.category ul.tiles.tiles-rich:has(a.product) {
+    gap: 40px;
+  }
 }
 body.category ul.tiles.tiles-rich a.product {
   position: relative;
