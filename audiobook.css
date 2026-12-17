@@ -268,16 +268,21 @@ body.category ul.tiles.tiles-rich a.product .tile-title {
   font-size: var(--text-lg);
   font-weight: var(--weight-regular);
   letter-spacing: 0.02em;
-  line-height: 1.1;
+  line-height: 1.15;
   text-transform: none;
 }
 body.category ul.tiles.tiles-rich a.product .tile-copy {
   max-width: 20rem;
-  margin-top: 0;
+  margin-top: 12px;
   color: var(--text-secondary);
   font-size: var(--text-md);
   line-height: var(--leading-reading);
   text-wrap: balance;
+}
+@media (min-width: 768px) {
+  body.category ul.tiles.tiles-rich a.product .tile-copy {
+    margin-top: 15px;
+  }
 }
 body.category ul.tiles.tiles-rich a.product .go {
   position: absolute;
@@ -295,6 +300,44 @@ body.category ul.tiles.tiles-rich a.product .go path {
 }
 body.category ul.tiles.tiles-rich a.product:focus-visible .go {
   color: var(--text-hover);
+}
+body.category ul.tiles.tiles-rich a.product.secondary {
+  padding: 12px;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+body.category ul.tiles.tiles-rich a.product.secondary > span {
+  display: block;
+  max-width: calc(100% - 1.1rem);
+}
+body.category ul.tiles.tiles-rich a.product.secondary .tile-title {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: var(--weight-light);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  text-wrap: wrap;
+}
+body.category ul.tiles.tiles-rich a.product.secondary .tile-copy {
+  margin-top: 8px;
+  max-width: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+body.category ul.tiles.tiles-rich a.product.secondary .go {
+  top: 12px;
+  right: 12px;
+  width: 14px;
+  height: 14px;
+}
+@media (min-width: 768px) {
+  body.category ul.tiles.tiles-rich a.product.secondary .tile-title {
+    font-size: 14px;
+  }
+  body.category ul.tiles.tiles-rich a.product.secondary .tile-copy {
+    margin-top: 10px;
+    font-size: 15px;
+  }
 }
 body.book main {
   position: relative;
