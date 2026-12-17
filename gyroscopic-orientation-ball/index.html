@@ -29,10 +29,13 @@
       .mark { font-size: clamp(1.05rem, 4.2vw, 1.6rem); }
       @media (min-width: 480px) { .mark { white-space: nowrap; } }
       .headline { margin: var(--space-6) 0 0; font-weight: var(--weight-light); font-size: clamp(1.9rem, 6.4vw, 3rem); line-height: var(--leading-tight); letter-spacing: -0.01em; text-align: center; text-wrap: balance; color: var(--text-primary); }
-      .hero .lede { margin-top: var(--space-5); max-width: var(--measure); margin-inline: auto; text-align: center; text-wrap: balance; }
+      .hero > p.lead { margin: var(--space-6) auto 0; text-align: center; text-wrap: balance; font-weight: var(--weight-regular); font-size: clamp(20px, 5.4vw, 26px); line-height: 1.35; color: var(--text-primary); }
+      .hero > p.intro { margin: var(--space-4) auto 0; max-width: 34rem; text-align: left; font-size: 17px; line-height: 1.6; color: var(--text-muted); }
+      @media (min-width: 768px) { .hero > p.intro { font-size: 18px; } }
       .hero .kind,
       .hero .studio { display: block; width: 100%; margin-inline: auto; text-align: center; letter-spacing: var(--tracking-label); text-indent: var(--tracking-label); text-transform: uppercase; }
-      .hero .kind { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--text-muted); }
+      .hero .kind { margin-top: var(--space-8); margin-bottom: 0; font-size: var(--text-xs); color: var(--text-muted); }
+      .hero .studio { margin-top: var(--space-4); margin-bottom: 0; }
       figure { margin: 0; }
       figure img { display: block; width: 100%; height: auto; }
       .hero-figure { margin: var(--space-12) auto 0; }
@@ -75,7 +78,8 @@
     <a class="back" href="/inventions/"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8 H3 M3 8 L7 4 M3 8 L7 12" /></svg> Inventions</a>
     <header class="hero">
       <h1 class="mark"><a href="/">GYROSCOPIC ORIENTATION BALL</a></h1>
-      <p class="lede">Direction you can feel in your hand. It is a handheld ball with a weighted mass inside, and the mass shifts and presses against your palm in the direction to go. It uses no sound, no screen and no code to learn, and it is for blind and low vision users, field and emergency response, loud workplaces, and operators guiding robots, drones or other remote machines.</p>
+      <p class="lead">Direction you can feel in your hand.</p>
+      <p class="intro">It is a handheld ball with a weighted mass inside, and the mass shifts and presses against your palm in the direction to go. It uses no sound, no screen and no code to learn, and it is for blind and low vision users, field and emergency response, loud workplaces, and operators guiding robots, drones or other remote machines.</p>
       <p class="kind">Magnetic haptic navigation interface</p>
       <a class="studio" href="https://monotropicstudios.com/">A Monotropic Studios invention</a>
       <figure class="hero-figure">

@@ -368,6 +368,51 @@
           justify-content: flex-start;
         }
       }
+      .hero > p.lead {
+        margin-top: 0.7rem;
+        margin-bottom: 0;
+        margin-inline: auto;
+        text-align: center;
+        text-indent: 0;
+        text-wrap: balance;
+        font-weight: var(--weight-regular);
+        font-size: clamp(20px, 5.4vw, 26px);
+        line-height: 1.35;
+        color: var(--text-primary);
+      }
+      .hero > p.intro {
+        margin-top: 16px;
+        margin-bottom: 0;
+        margin-inline: auto;
+        max-width: 34rem;
+        text-align: left;
+        text-indent: 0;
+        font-weight: var(--weight-regular);
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+      @media (min-width: 768px) {
+        .hero > p.lead:not(.path-name):not(.path-job):not(.caption) {
+          margin-top: 0.7rem;
+          margin-bottom: 0;
+          font-weight: var(--weight-regular);
+          font-size: clamp(20px, 5.4vw, 26px);
+          line-height: 1.35;
+          text-align: center;
+          color: var(--text-primary);
+        }
+        .hero > p.intro:not(.path-name):not(.path-job):not(.caption) {
+          margin-top: 16px;
+          margin-bottom: 0;
+          max-width: 34rem;
+          font-weight: var(--weight-regular);
+          font-size: 18px;
+          line-height: 1.6;
+          text-align: left;
+          color: var(--text-muted);
+        }
+      }
     </style>
     <script type="application/ld+json">
       {
@@ -400,7 +445,8 @@
       <div class="qube-slot">
         <canvas id="cube" aria-hidden="true"></canvas>
       </div>
-      <p class="lead">MonoQube is the first electrical control plane for compute, and every watt passes through it before compute runs. Equipment makers license the design, and operators pay per GPU hour. It is a Monotropic Studios invention, and the patent is pending.</p>
+      <p class="lead">MonoQube is the first electrical control plane for compute, and every watt passes through it before compute runs.</p>
+      <p class="intro">Equipment makers license the design, and operators pay per GPU hour. It is a Monotropic Studios invention, and the patent is pending.</p>
       <figure class="hero-figure">
         <img src="product.jpg" width="1200" height="630" alt="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." fetchpriority="high" />
       </figure>
