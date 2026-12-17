@@ -464,50 +464,6 @@ body[data-view="inquiry"] .panel-inner {
   outline: none;
 }
 
-.close {
-  position: fixed;
-  z-index: 2;
-  top: max(0.65rem, env(safe-area-inset-top));
-  right: max(0.65rem, env(safe-area-inset-right));
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.close[hidden] {
-  display: none !important;
-}
-
-.close svg {
-  display: block;
-  stroke: currentColor;
-  stroke-width: 1;
-  fill: none;
-}
-
-.close:hover,
-.close:focus-visible {
-  color: var(--text-primary);
-}
-
-.close:focus {
-  outline: none;
-}
-
-.close:focus-visible svg {
-  outline: var(--focus-width) solid var(--focus-ring);
-  outline-offset: var(--focus-offset);
-}
-
 @media (max-height: 520px) {
   main {
     padding-top: 1.25rem;
@@ -557,7 +513,6 @@ body[data-view="inquiry"] .panel-inner {
   .status,
   .field label,
   .submit,
-  .close,
   #open.hidden-trigger {
     color: CanvasText;
   }
@@ -923,7 +878,6 @@ body.is-sent[data-view="inquiry"] .works {
 @media (hover: hover) {
   #open.hidden-trigger:hover,
   .submit:hover,
-  .close:hover,
   .work-list a:hover {
     color: var(--text-hover);
   }

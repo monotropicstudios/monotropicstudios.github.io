@@ -81,7 +81,7 @@
       panel.classList.add("is-open");
       panel.setAttribute("aria-hidden", "false");
       panel.inert = false;
-      closeButton.hidden = false;
+      if (closeButton) closeButton.hidden = false;
       window.requestAnimationFrame(function () {
         redraw();
       });
@@ -93,7 +93,7 @@
     panel.classList.remove("is-open");
     panel.setAttribute("aria-hidden", "true");
     panel.inert = true;
-    closeButton.hidden = true;
+    if (closeButton) closeButton.hidden = true;
     if (statusEl.classList.contains("is-received")) {
       form.hidden = false;
       form.reset();
@@ -125,9 +125,11 @@
     setOpen(!open);
   });
 
-  closeButton.addEventListener("click", function () {
-    setOpen(false);
-  });
+  if (closeButton) {
+    closeButton.addEventListener("click", function () {
+      setOpen(false);
+    });
+  }
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && open) {
