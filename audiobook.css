@@ -709,32 +709,30 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 audio[controls] { width: 100%; }
 .message { color: var(--text-muted); font-size: var(--text-sm); text-align: center; }
 .message:empty { display: none; }
-/* Floating parent-page control. Motion stays on when reduced motion is requested. */
+/* Floating parent-page wordmark, matching .home. Motion stays on when reduced motion is requested. */
 @property --back-track {
   syntax: "<length>";
   inherits: false;
-  initial-value: 0.32em;
+  initial-value: 0.42em;
 }
 a.back {
-  --back-track: 0.32em;
+  --back-track: var(--tracking-wordmark);
   position: fixed;
   z-index: 4;
   left: 50%;
   top: max(12px, env(safe-area-inset-top));
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   box-sizing: border-box;
   min-width: 44px;
   min-height: 44px;
   margin: 0;
-  padding: 13px 18px 13px calc(18px + var(--back-track));
+  padding: 16px 8px 16px calc(8px + var(--back-track));
   border: 0;
   background: transparent;
-  color: var(--text-primary);
+  color: var(--text-muted);
   font-family: inherit;
   font-weight: var(--weight-light);
-  font-size: clamp(1.05rem, 2.5vw, 1.28rem);
+  font-size: var(--text-xs);
   letter-spacing: var(--back-track);
   line-height: 1;
   text-align: center;
@@ -745,38 +743,9 @@ a.back {
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
-  text-shadow: 0 0 18px rgba(0, 0, 0, 0.9);
   transition:
     color var(--dur-fast) var(--ease-out),
-    letter-spacing 280ms var(--ease-out),
-    padding 280ms var(--ease-out);
-}
-a.back::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  right: 0;
-  top: 6%;
-  bottom: 10%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.82) 48%, rgba(0, 0, 0, 0) 76%);
-  pointer-events: none;
-}
-a.back::after {
-  content: "";
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 8px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0.72);
-  transform-origin: center;
-  opacity: 0.9;
-  pointer-events: none;
-  transition:
-    transform 320ms var(--ease-out),
-    opacity var(--dur-fast) var(--ease-out);
+    --back-track 320ms var(--ease-out);
 }
 a.back .back-note {
   position: absolute;
@@ -797,39 +766,30 @@ a.back:focus-visible {
   outline-offset: var(--focus-offset);
   color: var(--text-hover);
 }
-a.back:focus-visible::after,
-a.back:active::after {
-  transform: scaleX(1);
-  opacity: 1;
-}
 a.back:active,
 a.back:hover:active {
-  --back-track: 0.2em;
+  --back-track: 0.26em;
   color: var(--text-hover);
 }
 body[data-view="inquiry"] a.back {
   visibility: hidden;
   pointer-events: none;
 }
-body.book:has(a.back) main {
+body.book:has(a.back) main,
+body.category:has(a.back) main {
   padding-top: max(5.5rem, calc(env(safe-area-inset-top) + 5.25rem));
 }
 @media (prefers-reduced-motion: reduce) {
-  a.back,
-  a.back::after {
-    transition-property: color, letter-spacing, padding, transform, opacity;
-    transition-duration: 180ms, 280ms, 280ms, 320ms, 180ms;
+  a.back {
+    transition-property: color, --back-track;
+    transition-duration: 160ms, 320ms;
     transition-timing-function: var(--ease-out);
   }
 }
 @media (hover: hover) {
   a.back:hover {
-    --back-track: 0.42em;
+    --back-track: 0.56em;
     color: var(--text-hover);
-  }
-  a.back:hover::after {
-    transform: scaleX(1);
-    opacity: 1;
   }
 }
 
