@@ -23,27 +23,28 @@
     <meta name="twitter:image" content="https://monotropicstudios.com/gyroscopic-orientation-ball/og-v2.jpg" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/monoqube/geist-latin-300.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/monoqube/styles.css?v=11" />
+    <link rel="stylesheet" href="/monoqube/styles.css?v=12" />
     <style>
       .hero { width: min(100%, calc(var(--measure) + 2 * var(--page-gutter))); min-height: 0; justify-content: flex-start; padding-top: max(5.5rem, calc(env(safe-area-inset-top) + 5.25rem)); padding-bottom: 0; }
-      .mark { font-size: clamp(1.05rem, 4.2vw, 1.6rem); }
+      .mark { font-size: clamp(1.05rem, 4.2vw, 1.6rem); text-wrap: balance; }
       @media (min-width: 480px) { .mark { white-space: nowrap; } }
       .headline { margin: var(--space-6) 0 0; font-weight: var(--weight-light); font-size: clamp(1.9rem, 6.4vw, 3rem); line-height: var(--leading-tight); letter-spacing: -0.01em; text-align: center; text-wrap: balance; color: var(--text-primary); }
       .hero .kind,
       .hero .studio { display: block; width: 100%; margin-inline: auto; text-align: center; letter-spacing: var(--tracking-label); text-indent: var(--tracking-label); text-transform: uppercase; }
       .hero p.intro-lead {
-        margin: var(--space-6) auto 0;
+        margin: var(--space-6) 0 0;
         max-width: none;
-        text-align: center;
-        text-wrap: balance;
+        width: 100%;
+        text-align: left;
         font-weight: var(--weight-regular);
         font-size: clamp(20px, 5.4vw, 26px);
         line-height: 1.35;
         color: var(--text-primary);
       }
       .hero p.intro-body {
-        max-width: 34rem;
-        margin: var(--space-4) auto 0;
+        max-width: none;
+        width: 100%;
+        margin: var(--space-4) 0 0;
         text-align: left;
         font-weight: var(--weight-light);
         font-size: 17px;
@@ -59,7 +60,7 @@
         .hero p.intro-body { font-size: var(--text-reading-lg); }
       }
       @media (max-width: 480px) {
-        .hero { padding-left: var(--space-6); padding-right: var(--space-6); }
+        .hero { padding-left: max(var(--page-gutter), env(safe-area-inset-left)); padding-right: max(var(--page-gutter), env(safe-area-inset-right)); }
       }
       .cutaway { margin: var(--space-12) 0; }
       figcaption { margin-top: var(--space-2); text-align: center; font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); }
