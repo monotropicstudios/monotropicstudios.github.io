@@ -134,7 +134,6 @@
       pitch = 0.38 + Math.sin(now / 11000) * 0.06;
       sweep = (now % 9000) / 9000;
     }
-    drawCube(yaw + 0.22, pitch - 0.04, 0.06, size * 1.12, -1, ox, oy, 0.22);
     drawCube(yaw, pitch, 0, size, sweep, ox, oy, 1);
   }
 

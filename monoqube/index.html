@@ -24,7 +24,7 @@
     <meta name="twitter:image:alt" content="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="geist-latin-300.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=12" />
     <link rel="preload" href="product.jpg" as="image" />
     <style>
       .hero,
@@ -132,12 +132,23 @@
         height: 10rem;
       }
       .hero-figure {
+        position: relative;
         margin: 0;
       }
       .hero-figure img {
         display: block;
         width: 100%;
         height: auto;
+      }
+      .hero-figure::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 28%;
+        pointer-events: none;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #000 88%);
       }
       .hero-figure .caption {
         margin-top: 1.15rem;
@@ -194,15 +205,6 @@
         stroke-width: 1.25;
         stroke-linecap: round;
         stroke-linejoin: round;
-      }
-      .inquiry {
-        text-align: left;
-      }
-      .inquiry label {
-        text-indent: 0;
-      }
-      .inquiry textarea {
-        text-align: left;
       }
       @media (min-width: 640px) {
         .path-line {
@@ -310,9 +312,6 @@
       .sources a {
         white-space: nowrap;
       }
-      .inquiry .submit {
-        margin-top: 0.85rem;
-      }
       .sheet {
         padding-bottom: max(48px, env(safe-area-inset-bottom));
       }
@@ -331,36 +330,18 @@
         .path-arrow {
           height: 1.15rem;
         }
-        .sheet table,
-        .sheet tbody,
-        .sheet tr,
-        .sheet th,
-        .sheet td,
-        .sheet caption {
-          display: block;
-          width: 100%;
-        }
-        .sheet tr {
-          padding: 0.9rem 0;
-          border-top: 1px solid var(--border-divider);
-        }
-        .sheet th,
-        .sheet td {
-          border-top: 0;
-          padding: 0;
+        .sheet table {
+          table-layout: fixed;
         }
         .sheet th {
+          width: 58%;
+          padding-right: 0.75rem;
           white-space: normal;
         }
         .sheet td {
-          margin-top: 0.25rem;
+          width: 42%;
           text-align: right;
-          white-space: nowrap;
-        }
-        .inquiry .submit {
-          display: flex;
-          width: 100%;
-          justify-content: flex-start;
+          white-space: normal;
         }
       }
       .hero p.intro-lead {
@@ -374,8 +355,9 @@
         color: var(--text-primary);
       }
       .hero p.intro-body {
-        max-width: 34rem;
-        margin: var(--space-4) auto 0;
+        max-width: none;
+        width: 100%;
+        margin: var(--space-4) 0 0;
         text-align: left;
         font-weight: var(--weight-light);
         font-size: 17px;
@@ -402,8 +384,8 @@
       }
       @media (max-width: 480px) {
         .hero {
-          padding-left: var(--space-6);
-          padding-right: var(--space-6);
+          padding-left: max(var(--page-gutter), env(safe-area-inset-left));
+          padding-right: max(var(--page-gutter), env(safe-area-inset-right));
         }
       }
     </style>
@@ -523,7 +505,7 @@
         <p id="status" class="status" role="status" hidden></p>
       </section>
     </main>
-    <script src="cube.js?v=8"></script>
+    <script src="cube.js?v=9"></script>
     <script src="site.js?v=4"></script>
     <script src="/back.js?v=2"></script>
   </body>
