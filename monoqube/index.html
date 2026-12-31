@@ -348,21 +348,11 @@
         margin: var(--space-6) 0 0;
         max-width: none;
         width: 100%;
-        text-align: left;
+        text-align: center;
         font-weight: var(--weight-regular);
         font-size: clamp(20px, 5.4vw, 26px);
         line-height: 1.35;
         color: var(--text-primary);
-      }
-      .hero p.intro-body {
-        max-width: none;
-        width: 100%;
-        margin: var(--space-4) 0 0;
-        text-align: left;
-        font-weight: var(--weight-light);
-        font-size: 17px;
-        line-height: 1.6;
-        color: var(--text-muted);
       }
       .hero > .hero-figure {
         margin-top: var(--space-8);
@@ -372,14 +362,7 @@
           font-size: clamp(20px, 5.4vw, 26px);
           font-weight: var(--weight-regular);
           line-height: 1.35;
-          text-align: left;
-        }
-        .hero p.intro-body:not(.path-name):not(.path-job):not(.caption) {
-          font-size: var(--text-reading-lg);
-          font-weight: var(--weight-light);
-          line-height: 1.6;
-          text-align: left;
-          color: var(--text-muted);
+          text-align: center;
         }
       }
       @media (max-width: 480px) {
@@ -421,7 +404,6 @@
         <canvas id="cube" aria-hidden="true"></canvas>
       </div>
       <p class="intro-lead">MonoQube is the first electrical control plane for compute, and every watt passes through it before compute runs.</p>
-      <p class="intro-body">Equipment makers license the design, and operators pay per GPU hour. It is a Monotropic Studios invention, and the patent is pending.</p>
       <figure class="hero-figure">
         <img src="product.jpg" width="1200" height="630" alt="MonoQube meter module: a controller and power contactor on a DIN rail, with three phase cables through current sensors." fetchpriority="high" />
       </figure>
