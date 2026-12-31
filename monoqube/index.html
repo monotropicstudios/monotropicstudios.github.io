@@ -32,6 +32,9 @@
         width: min(100%, calc(var(--measure) + 2 * var(--page-gutter)));
         text-align: left;
       }
+      .sheet {
+        text-align: center;
+      }
       .hero {
         min-height: 0;
         justify-content: flex-start;
@@ -39,14 +42,20 @@
         padding-top: max(5.5rem, calc(env(safe-area-inset-top) + 5.25rem));
         padding-bottom: 0;
       }
-      .sheet h2,
       .hero p,
-      .sheet p,
-      .sheet li,
-      .sheet caption,
       .caption {
         text-align: left;
         text-indent: 0;
+      }
+      .sheet h2,
+      .sheet p,
+      .sheet li,
+      .sheet caption {
+        text-align: center;
+        text-indent: 0;
+      }
+      .sheet h2 {
+        text-indent: 0.08em;
       }
       .hero > * + *,
       .sheet section > * + *,
@@ -286,6 +295,7 @@
       }
       .sheet table caption {
         margin-bottom: 0.85rem;
+        text-align: center;
       }
       .sheet th,
       .sheet td {
@@ -293,6 +303,7 @@
       }
       .sheet th {
         width: 62%;
+        text-align: left;
       }
       .sheet td {
         text-align: right;
@@ -336,6 +347,7 @@
         .sheet th {
           width: 58%;
           padding-right: 0.75rem;
+          text-align: left;
           white-space: normal;
         }
         .sheet td {
